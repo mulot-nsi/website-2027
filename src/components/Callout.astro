@@ -31,6 +31,11 @@ const starlightIcons = {
   danger: "error",
 } as const;
 
+// Icônes Tabler qui remplacent celle de Starlight pour certains de ses types.
+const starlightTablerIcons: Partial<
+  Record<keyof typeof starlightIcons, string>
+> = { tip: "bulb" };
+
 // Types maison : icône Tabler et titre par défaut.
 const customTypes = {
   objectives: { title: "Objectifs", icon: "target-arrow" },
@@ -71,7 +76,9 @@ const title =
     : customTypes[type as CustomType].title);
 const tablerIcon =
   Astro.props.icon ??
-  (isStarlightType ? undefined : customTypes[type as CustomType].icon);
+  (isStarlightType
+    ? starlightTablerIcons[type as StarlightType]
+    : customTypes[type as CustomType].icon);
 
 /** Code SVG d'une icône Tabler (variante « outline »). */
 function loadTablerIcon(name: string) {
