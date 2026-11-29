@@ -21,6 +21,12 @@ interface App {
   color: string;
   /** Couleur de la bordure au survol. */
   accent: string;
+  /** Couleurs en mode clair, si elles diffèrent (sinon celles ci-dessus). */
+  light?: {
+    background: string;
+    color: string;
+    border: string;
+  };
 }
 
 export const apps = {
@@ -31,6 +37,11 @@ export const apps = {
     background: "#1e1e1e",
     color: "#ffffff",
     accent: "#007acc",
+    light: {
+      background: "#ffffff",
+      color: "#1e1e1e",
+      border: "#d4d4d4",
+    },
   },
 } satisfies Record<string, App>;
 

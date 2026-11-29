@@ -49,6 +49,9 @@ const label = Astro.slots.has("default")
       "--app-bg": data.background,
       "--app-fg": data.color,
       "--app-accent": data.accent,
+      "--app-bg-light": data.light?.background ?? data.background,
+      "--app-fg-light": data.light?.color ?? data.color,
+      "--app-border-light": data.light?.border ?? "#3c3c3c",
     }}
   >
     <img src={data.icon.src} alt="" width="20" height="20" />
@@ -78,6 +81,12 @@ const label = Astro.slots.has("default")
     transition:
       border-color 0.15s,
       box-shadow 0.15s;
+  }
+  /* Mode clair de Starlight. */
+  :global([data-theme="light"]) .app-link {
+    border-color: var(--app-border-light);
+    background-color: var(--app-bg-light);
+    color: var(--app-fg-light);
   }
   .app-link:hover,
   .app-link:focus-visible {
