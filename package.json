@@ -26,7 +26,7 @@
     "starlight-quiz": "^1.0.3",
     "starlight-sidebar-topics": "^0.9.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
