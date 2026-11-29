@@ -6,6 +6,7 @@ Site de cours SNT / NSI construit avec Astro et Starlight. Voir le [README](../R
 
 - Utiliser `pnpm` / `pnpm exec`, jamais `npm` / `npx`.
 - Tous les fichiers, y compris les `.mdx`, sont formatés par Prettier : vérifier avec `pnpm format:check`.
+- Images : toute capture, tout ajout et toute optimisation d'image suivent la skill `edu-site-images` (taille des captures, recadrage, poids).
 - Contenu, commentaires et messages de commit en français. Les messages de commit commencent par un verbe au présent (ex. : « Ajoute… », « Corrige… »).
 
 ## Migration
