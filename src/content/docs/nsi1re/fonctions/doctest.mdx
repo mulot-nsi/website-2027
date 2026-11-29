@@ -1,0 +1,303 @@
+---
+title: Automatisation des tests
+description: Automatisation des tests avec le module doctest.
+etapes: true
+sidebar:
+  order: 2
+---
+
+import { Image } from "astro:assets";
+import { Steps } from "@astrojs/starlight/components";
+import { Kbd } from "starlight-kbd/components";
+import AppLink from "@components/AppLink.astro";
+import Link from "@components/Link.astro";
+import Callout from "@components/Callout.astro";
+import Checklist from "@components/Checklist.astro";
+
+## Introduction
+
+Il existe plusieurs techniques d'automatisation des tests. Vous apprendrez à utiliser le module <Link href="https://docs.python.org/fr/3.11/library/doctest.html">doctest</Link> qui permet d'écrire des jeux de tests directement dans une <Link href="https://docs.python.org/fr/3.11/tutorial/controlflow.html#tut-docstrings">docstring</Link>.
+
+<Callout type="objectives" title="Objectif">
+
+Savoir utiliser le module `doctest` afin de définir et lancer des tests.
+
+</Callout>
+
+<Checklist title="Prérequis">
+
+Afin de réaliser ces travaux pratiques, vous devez connaître les notions suivantes :
+
+- Je sais définir et appeler une fonction
+- Je sais renvoyer une valeur avec l'instruction `return`
+- Je sais documenter une fonction à l'aide d'une _docstring_
+- Je sais écrire une structure conditionnelle `if` / `elif` / `else`
+
+</Checklist>
+
+## Préparation
+
+L'ensemble de cette activité se fera sur **CapyCode**, un éditeur de code Python qui fonctionne directement dans le navigateur, sans aucune installation.
+
+<Steps>
+
+1. Lancez <AppLink app="capycode" />
+2. Ouvrez le menu **Fichier** puis cliquez sur **Nouveau projet**
+3. Nommez-le **Chapitre 4 - Doctests**
+
+</Steps>
+
+## Activité guidée
+
+Pour expérimenter le module `doctest`, vous devrez écrire la fonction `salutation` qui prend en paramètre le code d'une langue au format <Link href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639-1</Link> _(code de langue représenté sur deux caractères)_ et qui renvoie la formule de salutation correspondant à celui-ci.
+
+Vous ne prendrez en compte que les langues listées dans le tableau ci-après.
+Si le code de la langue n'est pas reconnu, la formule anglaise sera renvoyée par défaut.
+
+<figure class="mx-0 [&_table]:mx-auto [&_table]:w-fit">
+
+| Code ISO 639-1      | Formule |
+| ------------------- | ------- |
+| `en` _(par défaut)_ | _Hello_ |
+| `fr`                | _Salut_ |
+| `es`                | _Hola_  |
+
+<figcaption class="mt-2 text-center text-sm text-(--sl-color-gray-3)">
+  Formules de salutation selon le code de la langue
+</figcaption>
+
+</figure>
+
+### Création du fichier
+
+<Steps>
+
+1. Dans le terminal de CapyCode, créez le fichier **salutation.py** avec la commande `touch salutation.py` :
+
+   <Image
+     src={import("@/assets/images/nsi1re_fonctions_capycode_touch.png")}
+     alt="Terminal de CapyCode après la saisie de la commande touch salutation.py"
+     class="mx-auto block"
+   />
+
+2. Ouvrez le fichier **salutation.py** depuis l'**Explorateur** de CapyCode et copiez/collez-y le code Python suivant :
+
+   ```python title="salutation.py" icon="python"
+   def salutation(langue):
+       """
+       Renvoie la formule de salutation propre à une langue donnée.
+
+       langue -- Chaîne au format ISO 639-1
+       """
+   ```
+
+</Steps>
+
+### Implémentation partielle
+
+Vous allez maintenant implémenter la fonction `salutation` en prenant en compte uniquement les langues **fr** et **es** pour le moment.
+Il est donc question d'une fonction qui renvoie :
+
+- `'Salut'{:python}` si appelée avec l'argument `'fr'{:python}`
+- `'Hola'{:python}` si appelée avec l'argument `'es'{:python}`
+
+L'anglais et la valeur par défaut seront pris en charge **dans un second temps**.
+
+Vous testerez cette fonction **uniquement depuis la console Python**.
+Le fichier **salutation.py** ne contiendra donc que la définition de la fonction `salutation` et rien d'autre.
+
+<Steps>
+
+1. Implémentez la fonction `salutation` pour **fr** et **es**
+2. Cliquez sur le bouton **Exécuter** afin de lancer le programme et de rendre disponible la fonction `salutation` dans la console Python
+3. Testez manuellement la fonction `salutation` en l'appelant depuis la console Python avec les langues **fr** et **es**, puis avec une langue non gérée
+
+</Steps>
+
+<Callout type="tip">
+
+Inutile de réécrire chaque appel de fonction en entier.
+Dans la console, la touche <Kbd windows="↑" mac="↑" /> fait réapparaître l'appel précédent, qu'il ne reste plus qu'à modifier avant de valider.
+
+</Callout>
+
+<Callout type="result" title="Résultat attendu" collapsible>
+
+Voici ce que vous devriez obtenir dans la console Python après y avoir manuellement appelé la fonction :
+
+```text title="Prompt Python" frame="terminal"
+>>> salutation("fr")
+'Salut'
+>>> salutation("es")
+'Hola'
+>>> salutation("de")
+>>>
+```
+
+Pour une langue non gérée, comme **de**, la fonction renvoie `None` et la console n'affiche aucun résultat.
+
+</Callout>
+
+### Implémentation des tests
+
+Vous allez maintenant modifier le fichier **salutation.py** afin d'ajouter un **jeu de tests** automatisés.
+Observez ci-dessous une nouvelle version de la _docstring_ de la fonction `salutation`.
+Vous constaterez que l'écriture des tests consiste simplement à recopier dans la _docstring_ ce que vous pourriez obtenir en effectuant manuellement les tests depuis la console Python.
+
+```python title="salutation.py" icon="python"
+def salutation(langue):
+    """
+    Renvoie la formule de salutation propre à une langue donnée.
+
+    langue -- Chaîne au format ISO 639-1
+
+    >>> salutation('fr')
+    'Salut'
+    >>> salutation('es')
+    'Hola'
+    >>> salutation('en')
+    'Hello'
+    >>> salutation('??')
+    'Hello'
+    """
+```
+
+<Steps>
+
+1. **Ajoutez** le jeu de tests à la _docstring_ de la fonction `salutation`
+2. Ajoutez à la fin du fichier le code ci-dessous, qui importe le module `doctest` et lance les tests :<br />
+   _(Attention à l'indentation, ce code doit être en dehors du corps de la fonction `salutation`)_
+
+   ```python title="salutation.py (fin du fichier)" icon="python"
+   if __name__ == "__main__":
+       import doctest
+       doctest.testmod()
+   ```
+
+3. Exécutez le programme avec le bouton **Exécuter**
+
+</Steps>
+
+<Callout type="result" title="Résultat attendu" collapsible>
+
+Vous devriez obtenir l'affichage console ci-dessous.
+Vous constaterez que deux tests n'ont pas le résultat attendu.
+Il s'agit de l'anglais et de la langue par défaut qui n'ont pas encore été implémentés.
+
+```text title="Prompt Python" frame="terminal"
+**********************************************************************
+File "/workspace/salutation.py", line 11, in __main__.salutation
+Failed example:
+    salutation('en')
+Expected:
+    'Hello'
+Got nothing
+**********************************************************************
+File "/workspace/salutation.py", line 13, in __main__.salutation
+Failed example:
+    salutation('??')
+Expected:
+    'Hello'
+Got nothing
+**********************************************************************
+1 items had failures:
+   2 of   4 in __main__.salutation
+***Test Failed*** 2 failures
+```
+
+</Callout>
+
+### Implémentation finale
+
+Terminez d'écrire le code de la fonction `salutation` en prenant en charge la langue anglaise, sans oublier de l'utiliser comme langue par défaut.
+Si votre implémentation est correcte, l'exécution de votre programme ne devrait plus entraîner l'affichage de tests en échec dans la console.
+
+<Callout type="result" title="Correction" collapsible>
+
+```python title="salutation.py" icon="python"
+def salutation(langue):
+    """
+    Renvoie la formule de salutation propre à une langue donnée.
+
+    langue -- Chaîne au format ISO 639-1
+
+    >>> salutation('fr')
+    'Salut'
+    >>> salutation('es')
+    'Hola'
+    >>> salutation('en')
+    'Hello'
+    >>> salutation('??')
+    'Hello'
+    """
+    if langue == 'fr':
+        return 'Salut'
+    elif langue == 'es':
+        return 'Hola'
+    else:
+        return 'Hello'
+
+
+if __name__ == "__main__":
+    import doctest
+    doctest.testmod()
+```
+
+</Callout>
+
+## Mise en application
+
+Vous allez maintenant appliquer les concepts découverts dans le cadre de l'activité guidée.
+Pour cela, vous devrez implémenter une nouvelle fonction, en écrire la documentation et les tests.
+
+<Callout type="question" title="Consigne" icon="clipboard-list">
+
+Écrire la fonction `initiales` ayant pour paramètres `prenom` et `nom` et renvoyant les initiales en majuscules.
+On ne prendra en compte que la première lettre du prénom et du nom, même s'il s'agit d'un prénom composé ou de plusieurs noms.
+Voici un exemple d'appel de la fonction depuis la console Python :
+
+```python title="Prompt Python" frame="terminal"
+>>> initiales("grace", "Hopper")
+'GH'
+```
+
+<Steps>
+
+1. Dans CapyCode, créez un nouveau fichier nommé **initiales.py** en utilisant la commande `touch` dans le terminal (à ne pas confondre avec la console Python)
+2. Implémentez la fonction `initiales` en consultant les aides ci-après pour les traitements sur les chaînes de caractères
+3. Écrivez la documentation _docstring_
+4. Écrivez des tests pertinents au format _doctest_
+5. Ajoutez le code d'exécution du jeu de tests
+6. Vérifiez que les tests fonctionnent
+
+</Steps>
+
+</Callout>
+
+<Callout type="tip" title="Récupérer le premier caractère d'une chaîne">
+
+Soit une variable `message` contenant une chaîne de caractères.
+Vous pouvez obtenir le caractère en position _n_ de cette chaîne en utilisant l'expression `message[n]{:python}`.
+La numérotation des caractères commence à zéro.
+Le premier caractère de `message{:python}` s'obtient donc avec l'expression `message[0]{:python}`.
+
+```python title="Prompt Python" frame="terminal"
+>>> message = 'Bonjour'
+>>> message[0]
+'B'
+```
+
+</Callout>
+
+<Callout type="tip" title="Convertir une chaîne en majuscules">
+
+Soit une variable `message` contenant une chaîne de caractères.
+Vous pouvez obtenir la conversion en majuscules de cette chaîne en utilisant l'expression `message.upper()`.
+
+```python title="Prompt Python" frame="terminal"
+>>> message = 'Bonjour'
+>>> message.upper()
+'BONJOUR'
+```
+
+</Callout>
