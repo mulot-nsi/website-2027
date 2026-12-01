@@ -7,6 +7,7 @@
 //   2. ajouter une entrée ci-dessous (la clé sert de valeur à la prop `app`).
 import type { ImageMetadata } from "astro";
 import capycode from "@/assets/apps/capycode.svg";
+import minos from "@/assets/apps/minos.svg";
 
 interface App {
   /** Nom officiel de l'application. */
@@ -40,6 +41,19 @@ export const apps = {
     light: {
       background: "#ffffff",
       color: "#1e1e1e",
+      border: "#d4d4d4",
+    },
+  },
+  minos: {
+    name: "MinOS",
+    url: "https://vscapytale2.ac-paris.fr/s/minos/",
+    icon: minos,
+    background: "#000000",
+    color: "#ffffff",
+    accent: "#a0a0a0",
+    light: {
+      background: "#ffffff",
+      color: "#000000",
       border: "#d4d4d4",
     },
   },
