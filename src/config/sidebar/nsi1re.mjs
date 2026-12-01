@@ -4,6 +4,17 @@ export const nsi1reTopic = {
   icon: "open-book",
   items: [
     {
+      label: "Ordinateurs",
+      items: [
+        {
+          autogenerate: {
+            directory: "nsi1re/ordinateurs",
+          },
+        },
+      ],
+    },
+
+    {
       label: "Bases de programmation",
       items: [
         {

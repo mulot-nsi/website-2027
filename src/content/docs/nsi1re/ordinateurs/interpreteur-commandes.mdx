@@ -1,0 +1,591 @@
+---
+title: Interpréteur de commandes
+description: Découverte des interpréteurs de commande.
+etapes: true
+sidebar:
+  order: 1
+---
+
+import { Image } from "astro:assets";
+import { Steps } from "@astrojs/starlight/components";
+import { Kbd } from "starlight-kbd/components";
+import AppLink from "@components/AppLink.astro";
+import Link from "@components/Link.astro";
+import Callout from "@components/Callout.astro";
+
+{/* Lien de partage MinOS, qui contient le dossier personnel préparé pour ce TP */}
+
+export const minos =
+  "https://vscapytale2.ac-paris.fr/s/minos/?home=Gy8lAIzUTrkcscj_Ui2TidRysfwjwBKJoQGNLEdY77jynEI10Z_E3212c9pwORLl7J0PL7ZJqCobXV2QXOU-CM_yFrT0m-Dfv9kE04JCKaQmulqUxP9vrV77YVn9AAoFij2RFD9zb73XZ6u6ZnN6u2cWej4gVvXOmZ6dDSsgcsCO0EbpqNgImxNlIv9jqDVza8Ug4kJEq6b3P_1XRTEQZrQyea8nx___H6i6HZVW-fhrn2jfVZHVE-6f1fLLUnrJ_dfIirqPVRFeMP35yf2oNLd3s_9oFWlHvv1gK8WH-WMxQd4qFDKOyJ3h5VCcyzPko9anxI2-L9IWI6zMfoOxAasn-6q59HV7SF3wwjEY-dLFtbDOmDhLkSJK8XSyJ0IevctDfEeubJVDN_Oc5_Lwno_r3hQxchgouG7MJ4B0XcWAbHdP2QrLVvTClohqvy-upL8L9vAUwAY5hSon3e27J91TaSMX6bHc1wHk_YRo8ZSapivpoZrna7nqOZUQkqZmc4PRiKaCF3ok0Py9ghd4Fz2DpHnq5PRC-Y9Pdw4H-_eHGwEAqV6NQXsDV4EX4EAwg2r5AgtW9jlscPuoD_UP0-rsgsUPxo0N15Bn5i12LVKxUCa5qOwTzNm4b9weUQ2Y5yQ4AP1E3FdAZJOm4TmUuMwFO3RJQAwY02Ey3pROsc-ajSHzZW_94yHCGOc_zTqo1IQZDi3dzqdZHg45sih-2TphliKjYpisU5qh03j-C9MLV964kqDAMDEh4Nw2CyIoXI61WbphD0qkbo4_rHcYYH6ZiHrA8bphUhOPCcG2cDgx6z3XWNP76jkXkUqPZsmEUfgsd6tVhH9-ccHoJI-Ghcbx-qgLZU0r_KaNxFZIjZuaPXAIH7zHexn29_fHAVNoNkw3kJeVIwbN2nUMCgVKoIV1O7GMwwFpKi6ihIBYPo0CC3KqLFt784WL09tXabMv5ipC-QYaohPifByCxWlxp15EKUcRfY6DKJ03BvQ8tLEPTBGz1HdTaDKCQAKW1g0mSQMs7ZuGLTaENwWgLaat0I2my0dwiq14pshm3YllN2roUpLhjYVRch3BlSJFP_2kxsrVfsOO_GcSTfxpnJy7x8YlSRCbPYXuNRC6B8neXtIBxcpDts4WicJB1AqYhsClKgyUGLzIA-pfGm_BpW0FYK2Pc2MWewmNcsIUmI6BqO3dYRCJSCtgmm9IBiswHGoh92QJsjriYEDKDuSwcALUgTckzfZ0SequAGr7GkWRJexblTth23FW1aIi6wKiruxvV38PWju7WoeuGD7j6MvfO-V9RXOWpsSxcdL7ICEKIKkrseOPmL_FRz9U0WxXMljrz0qflsQUQEqRbYceR4SQ-qhUIfG7TYa6dYBJs9yfJc0rillZgN2KjQbJIbu93shegjfW0tKh5xZH5HlCEc0pMKUSvCSFJyRsXfqvtGsHdZR8H6uA35HCLhY8VNalBIa2QbEPjAwr3nWTVe6alKwuSFZri1TzmVvzh7rXcVXwushG6bRIZeqBpZ_7hZyzAFSFtAPoOHHSbaYD7v0RT0EuMMSx53NFm9xErYUcny5vgk7IRXTT_WbcPRxaHlP5bGJpAos98Gy1kr0XMoLvb1-cXs8vnj3de0lHr2Z9tLs5Q-Ugf_CDoH6CEVyQcwEHRFbqEanskTYJtf9cT2GhQ6SH7utnn9WhNgeg31TV4Uhsk8I-gkGZ__gj8k9veGM6LFp56_GddtPwD2YfzN6dDeL43QHvj2U1O5jFE7P6ZTLc9k-AVuiie887Zk20BM09c5buzE1m9xDAV1k0-TJ6XwIpRpiztDXk0uQ86c3DcRuR2u2Js0R7YsUuy9LiWXs7t92EvYzwz0gye3dGB4NC_yS29XJ20LRPiRrlv6AM87mpi8YJk7nJaaYPLfUOqRRqjeNHlpqlJy8yw7xihyaOYqjlXa_SlQBFXDw5cC_gTedvniXY7Z5c5h9DzBWhfdHS3rA2WyzVjyBpus0odttTVOw2t9mW2GzRdunS0Rq_dYksXdw9gMU2RLdAwvyVzXbOnz49_oCJDHOOBj6daxEwafnfPpaHbZH-C57Yo0lmE90Dn7M0UU-4sF1ZJtpW0ZeTwwhkW85Dd8lCu619ZPs0sId0W7dMh-ToSQGbPn0Oozv5Fc4OkYl07SedlTzqxQG-WUqtVVqqUUIn8ED5zro75jYK6jBCZDC2itEQoV2kXZMI47VcWi2cq8CdCOjdVtelFltJQ5zkB_YhJGIln6lajwaBVl71tbYtlRhhV_RbYj0T6TKxWNX0rfGmpK1INQYgQKouSDmRGgGIRLlUDZ9lfT8WDUh0Z9lDrK3nrfckAKIwZDAFHqHZjcqKsOmV5T0CIO0mae0e-8JgU6IoAu8cbsWc0b1rMhBlx03e5CZVS3vnxBwOu3q2H7bh5dL5eP2V7l7yXZdd3x5w_w2UwM-yLMunE8UOM-ywyw322-1KlDvjcczsDI4AVpjMAbu7-Qw708nSMiw13pfly8s_J04xmQ2ZSFDSeGxscARlvWdyzb27GkIAs6fmOb5Ro3V1rmom56EAwb2r4tr0IijsmV67LbAiBR8s__uiwR2KUBFrMirie1SOA8jgxlGorRHA3NnIWlvjc0A5tf37g-DuiLjkDT1WAf4jMm6hnOXgoVqyqr6_HutBAJDEkSOag-i5VZ9TzXmL_xv69NWrvAm4hj5ZpTzXtw191n9n-J8IZY-T3_14t1NQpFo-cuGSYwIYJeglAEAbSo4cQPTM6OtWfeGfxx5GakbtRqcuMzkH6n3i1aZ76dtqQdISQ3eQ5A7RR9X3oEYEAs-tj10ZeP_Xe4L7HtFwQLDRQ5PHHYqKv755OEYNMvBSa8Jw-MIazIgnaUcS1bw0b9hrmxhn5KYLHIgmJ9HWCWjdEXauvXpjCPy_RZNgj6PkP--G9J7eg7HRY2PZQUacPnMRazJKmgAtsZbRExRhxYrjImz3uvTYLQrWxaLVrOClR2IdHVPsgdo-s7eu438e3hfoThHO1tgGxo7aMHK0mhR0uh5a05Gp0HKEBiIcFj7zrBvP7OHvUSvasKEQqL8-erK_b1gyHV1N0xtNdrEJQvRnaRamc-2hbxP8wUyQ95I9CgzE2tkWJz42NkB_V3KpJRlVbdkzohn4kJ2zNgxBAdmmfpKJRs_ouWwUcNxNkkaFI8DPc-DPkjdKuhhk0wRJVttRInWn08GwNh9bWvyaa3TR-GDH6Rb50D2naCRoB2kEt-HYppVls2mw_J5TTm5sF8HZuPkeIJN0aSy7SHYQKlIErJlbc04YdcZy662EAIPSdhnk8nAWVtYoQsNRVzcl1vq4o05xclGSbyRo2TlpgBpi4ThFeFkYFL9BzbSRweYiUUxlzxlmExGkx5sukm3SBf--vNhjsAcm3C9Fk9pLb0fyTH1vQ5-75QL46mNDP3BNaq4IYzG3c7wYT6vdygbfD9uQn1gLajqBr0heXkiNTozWiN_hjbNlFLYKFMRAe63oCGKY1cqF7umBv5tz9ClEuowyp9LU5Zp9yDwCA0pRCIZHQPPSkE8yFH8Mg2YSXnNJJnY7KACFK9vKZ119mpllLp-vYQYrBQpCbNv-dCYybkaE6dQkEeQcRccEhYupcfkaXkrBTmaFUi7JWgmgQTujwLoyNt4w0MKcgqPqYABShTTc9503gquWrgeWH5uUSV5LjvqMW0Z2BxQUs4MDTYTwogBj7rxuyJwcWdB15fMwZPU98lSlh5Kglz3l7TEH_p23ZPgeaOCihiMfKOniJfRsxdyWNfzquBNUG87LpdkaoEpIcvyrbpBTEQ1cISSXa36PIDkkXTQzWWT109JU5Pq-7jyVNho7UpFxW2PkvKSsSCpbtbMvV4dQnRnbvxlWcp7u8-SANylsDrGy9HHdKbJeframcZqy9qEwBE-u6IbUuNsxmb7DJx5umFhrKmfQxG19H_YJERg9-yxl2V1yI-NWFDZOurveflbLzahMHTQuIx85ptR4uqK45e_visJ5TRf84qiCXXv12N_tp1QRYUN_M7ujUm5v8eMze1eiUYwJEscht2_AR8fdJ5ZGm3Na1E_jRtDqlfv3uO7LnrkyO9pXqYhKKjLSQ1Q74IXBq6O-AA";
+
+## Introduction
+
+Dans tout système d'exploitation, il existe une application appelée _« terminal »_ ou _« console »_, et qui permet
+d'exécuter des tâches en écrivant des commandes au clavier. Le terminal se présente généralement sous la forme d'une
+simple fenêtre où un curseur clignotant signale l'attente d'une saisie de l'utilisateur.
+
+Chaque système d'exploitation est fourni avec au moins une application de ce type.
+
+<div class="mx-auto w-fit">
+
+|                                                                       Icône                                                                       | Nom                 | Système d'exploitation |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :------------------ | :--------------------- |
+|      <Image src={import("@/assets/images/nsi1re_ordinateurs_icone_cmd.png")} alt="Icône de l'Invite de commandes" width={32} height={32} />       | Invite de commandes | Windows 11             |
+|    <Image src={import("@/assets/images/nsi1re_ordinateurs_icone_powershell.png")} alt="Icône de Windows PowerShell" width={32} height={32} />     | Windows PowerShell  | Windows 11             |
+| <Image src={import("@/assets/images/nsi1re_ordinateurs_icone_windows_terminal.png")} alt="Icône du Terminal de Windows" width={32} height={32} /> | Terminal            | Windows 11             |
+|   <Image src={import("@/assets/images/nsi1re_ordinateurs_icone_macos_terminal.png")} alt="Icône du Terminal de macOS" width={32} height={32} />   | Terminal            | macOS                  |
+|   <Image src={import("@/assets/images/nsi1re_ordinateurs_icone_gnome_terminal.png")} alt="Icône du Terminal d'Ubuntu" width={32} height={32} />   | Terminal            | Linux (Ubuntu)         |
+
+</div>
+
+<Callout type="objectives" title="Objectif">
+
+Ces travaux pratiques ont pour objectif la découverte des commandes de base de l'interpréteur de commandes Linux
+(en anglais **CLI** pour **command-line interpreter**).
+
+</Callout>
+
+### Lancement de Linux
+
+Le programme officiel impose de connaître les commandes Linux.
+Vos ordinateurs fonctionnant sous Windows, il est nécessaire de trouver un CLI fonctionnant sous Linux.
+Pour cela, il existe des émulateurs Linux en ligne.
+
+<Steps>
+
+1. Lancez un navigateur Web
+
+2. Connectez-vous à <AppLink app="minos" href={minos} />
+
+3. Si MinOS annonce que le lien contient des fichiers, cliquez sur **Ouvrir ceux du lien**
+
+   <Image
+     src={import("@/assets/images/nsi1re_ordinateurs_minos_lien.png")}
+     alt="Fenêtre de MinOS intitulée Ce lien contient des fichiers, avec les boutons Garder mes fichiers et Ouvrir ceux du lien"
+     width={420}
+     class="mx-auto block"
+   />
+
+4. Attendez l'apparition de l'invite de commande
+
+   <Image
+     src={import("@/assets/images/nsi1re_ordinateurs_minos.png")}
+     alt="MinOS au démarrage, avec à gauche l'explorateur du dossier /home/user qui contient les dossiers brouillons, cours, prive et projets et le fichier README.txt, et à droite l'invite de commande [user@minos ~]$ suivie du curseur dans le terminal"
+     class="mx-auto block"
+   />
+
+</Steps>
+
+La partie gauche de la fenêtre est un explorateur de fichiers. Il vous permettra de vérifier le résultat de vos commandes, mais tout le travail se fait dans le terminal, à droite.
+
+### Écriture d'une commande
+
+Le terminal affiche une **invite de commande**, puis attend votre saisie.
+
+```text title="Terminal" frame="terminal"
+[user@minos ~]$
+```
+
+| Élément | Signification                                                                     |
+| :------ | :-------------------------------------------------------------------------------- |
+| `user`  | Nom de l'utilisateur connecté                                                     |
+| `minos` | Nom de l'ordinateur                                                               |
+| `~`     | Nom du **dossier courant**, c'est-à-dire du dossier dans lequel vous vous trouvez |
+| `$`     | Fin de l'invite, l'interpréteur attend une commande                               |
+
+Dans le cas présent, `~` signifie que le dossier courant est votre dossier personnel.
+
+Une commande s'écrit après l'invite et se valide avec la touche <Kbd windows="Entrée" mac="Entrée" />.
+Elle commence par son nom, parfois suivi d'**options** qui modifient son comportement et d'**arguments** qui indiquent sur quoi elle agit. Ces éléments sont séparés par des espaces.
+
+```bash title="Terminal" frame="terminal"
+ls -l cours
+```
+
+Dans cet exemple, `ls` est le nom de la commande, `-l` est une option et `cours` est un argument.
+
+<Callout type="caution">
+
+L'interpréteur distingue les majuscules des minuscules. La commande `LS` n'existe pas et le fichier `readme.txt` n'est pas le fichier `README.txt`.
+
+</Callout>
+
+## Déplacement
+
+Sous Linux, les fichiers sont rangés dans des dossiers, eux-mêmes rangés dans d'autres dossiers. L'ensemble forme une **arborescence** qui part d'un dossier unique appelé **racine** et noté `/`.
+
+Chaque utilisateur possède un **dossier personnel**. Le vôtre est le dossier `/home/user`, que l'interpréteur abrège en `~`.
+
+<Callout type="key" title="Chemin absolu et chemin relatif">
+
+Un **chemin** indique où se trouve un fichier ou un dossier dans l'arborescence. Les noms des dossiers traversés y sont séparés par des `/`.
+
+- Un **chemin absolu** part de la racine et commence donc par `/`, comme `/home/user/cours/nsi`
+- Un **chemin relatif** part du dossier courant, comme `cours/nsi` lorsque l'on se trouve dans `/home/user`
+
+Dans un chemin, `..` désigne le dossier parent, c'est-à-dire le dossier qui contient le dossier courant, et `~` désigne votre dossier personnel.
+
+</Callout>
+
+<Callout type="note" title="Commandes utiles" icon="terminal-2">
+
+| Commande                | Rôle                                                               |
+| :---------------------- | :----------------------------------------------------------------- |
+| `pwd`                   | Affiche le chemin absolu du dossier courant                        |
+| `ls`                    | Liste le contenu du dossier courant                                |
+| `ls` _chemin_           | Liste le contenu du dossier _chemin_                               |
+| `ls -a`                 | Liste aussi les fichiers cachés, dont le nom commence par un point |
+| `cd` _chemin_           | Place l'utilisateur dans le dossier _chemin_                       |
+| `cd ..`                 | Place l'utilisateur dans le dossier parent                         |
+| `cd`                    | Place l'utilisateur dans son dossier personnel                     |
+| `cat` _nom_fichier_     | Affiche le contenu du fichier _nom_fichier_                        |
+| `python3` _nom_fichier_ | Exécute le programme Python _nom_fichier_                          |
+
+</Callout>
+
+<Callout type="tip" title="Conseil">
+
+Vous pouvez à tout moment utiliser la touche <Kbd windows="Tab" mac="Tab" /> pour compléter la saisie d'un nom de fichier ou de dossier.
+La touche <Kbd windows="↑" mac="↑" /> fait réapparaître la commande précédente, qu'il ne reste plus qu'à modifier avant de valider.
+
+Si vous ne savez plus dans quel dossier vous êtes, la commande `cd`, saisie seule, vous ramène directement dans votre dossier personnel.
+
+</Callout>
+
+<Steps>
+
+1. Affichez le chemin absolu du dossier courant. Le terminal doit répondre `/home/user`.
+
+2. Listez le contenu du dossier courant. Le terminal doit afficher les dossiers `brouillons`, `cours`, `prive` et `projets` ainsi que le fichier `README.txt`, comme l'explorateur.
+
+3. Affichez le contenu du fichier `README.txt`
+
+4. Placez-vous dans le dossier `cours`, puis dans le dossier `snt`, puis dans le dossier `site`. Après chaque commande, le nom du dossier courant doit remplacer `~` dans l'invite de commande.
+
+5. Vérifiez que le chemin absolu du dossier courant est `/home/user/cours/snt/site`
+
+6. Listez le contenu du dossier courant, puis affichez le contenu du fichier `index.html`. Ce fichier est écrit en HTML, le langage étudié en SNT.
+
+7. Placez-vous dans le dossier `/home/user/cours/nsi` en une seule commande, à l'aide d'un chemin relatif
+
+8. Listez le contenu du dossier courant, puis exécutez le programme `table.py`. Le terminal doit afficher la table de multiplication de 7.
+
+9. Placez-vous à la racine `/` et listez son contenu. Le dossier `home`, qui contient votre dossier personnel, doit apparaître dans la liste affichée.
+
+10. Revenez dans votre dossier personnel à l'aide d'un chemin absolu
+
+11. Sans changer de dossier, listez le contenu du dossier `projets/pendu`
+
+12. Listez de nouveau le contenu du dossier `projets/pendu`, cette fois avec l'option `-a`. Les éléments `.` et `..` désignent le dossier lui-même et son dossier parent. Un fichier caché apparaît également. Quel est son nom ?
+
+</Steps>
+
+<Callout type="tip" title="Aide - Étape 7" collapsible>
+
+Depuis le dossier `site`, il faut remonter de deux dossiers pour atteindre `cours`, puis descendre dans `nsi`. Le chemin relatif est donc `../../nsi`.
+
+</Callout>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+pwd
+ls
+cat README.txt
+cd cours
+cd snt
+cd site
+pwd
+ls
+cat index.html
+cd ../../nsi
+ls
+python3 table.py
+cd /
+ls
+cd /home/user
+ls projets/pendu
+ls -a projets/pendu
+```
+
+</Callout>
+
+## Création d'éléments
+
+La commande `mkdir` crée un dossier. Pour créer un fichier texte, on peut utiliser la commande `echo`, qui affiche le texte qu'on lui donne, et **rediriger** cet affichage vers un fichier grâce au symbole `>`.
+
+<Callout type="note" title="Commandes utiles" icon="terminal-2">
+
+| Commande                      | Rôle                                                         |
+| :---------------------------- | :----------------------------------------------------------- |
+| `mkdir` _nom_dossier_         | Crée un dossier nommé _nom_dossier_                          |
+| `echo` _texte_                | Affiche _texte_ dans le terminal                             |
+| `echo` _texte_ `>` _fichier_  | Écrit _texte_ dans _fichier_, qui est créé s'il n'existe pas |
+| `echo` _texte_ `>>` _fichier_ | Ajoute _texte_ à la fin de _fichier_                         |
+
+</Callout>
+
+<Callout type="caution">
+
+Le symbole `>` remplace le contenu d'un fichier existant sans demander de confirmation. Pour ajouter une ligne à la fin d'un fichier, il faut utiliser `>>`.
+
+</Callout>
+
+### Création d'un dossier
+
+N'oubliez pas que la commande `cd`, saisie seule, vous ramène directement dans votre dossier personnel, quel que soit le dossier dans lequel vous vous trouvez.
+
+<Steps>
+
+1. Placez-vous dans le dossier `projets` de votre dossier personnel
+
+2. Créez un dossier nommé `salutations`
+
+3. Placez-vous dans ce dossier
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+cd ~/projets
+mkdir salutations
+cd salutations
+```
+
+</Callout>
+
+### Création d'un fichier
+
+<Steps>
+
+1. Entrez la commande suivante. Le terminal doit afficher `Bonjour`.
+
+   ```bash title="Terminal" frame="terminal"
+   echo Bonjour
+   ```
+
+2. Entrez maintenant la commande suivante. Cette fois, le terminal n'affiche rien, car le texte est écrit dans le fichier `bonjour.txt`.
+
+   ```bash title="Terminal" frame="terminal"
+   echo Bonjour > bonjour.txt
+   ```
+
+3. Listez le contenu du dossier courant. Un fichier nommé `bonjour.txt` doit être maintenant présent.
+
+4. Affichez le contenu du fichier `bonjour.txt`. Le terminal doit afficher `Bonjour`.
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+echo Bonjour
+echo Bonjour > bonjour.txt
+ls
+cat bonjour.txt
+```
+
+</Callout>
+
+### Création d'un programme Python
+
+Un programme Python est un simple fichier texte. Il peut donc être créé de la même façon.
+Les apostrophes qui entourent le texte demandent à l'interpréteur de le recopier tel quel, guillemets et parenthèses compris.
+
+<Steps>
+
+1. Créez le fichier `salut.py` avec la commande suivante :
+
+   ```bash title="Terminal" frame="terminal"
+   echo 'print("Bonjour depuis le terminal !")' > salut.py
+   ```
+
+2. Ajoutez-lui une deuxième ligne :
+
+   ```bash title="Terminal" frame="terminal"
+   echo 'print("Au revoir !")' >> salut.py
+   ```
+
+3. Affichez le contenu du fichier `salut.py`. Il doit contenir deux lignes.
+
+4. Exécutez le programme `salut.py`. Le terminal doit afficher `Bonjour depuis le terminal !` puis `Au revoir !`.
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+echo 'print("Bonjour depuis le terminal !")' > salut.py
+echo 'print("Au revoir !")' >> salut.py
+cat salut.py
+python3 salut.py
+```
+
+</Callout>
+
+## Modification d'éléments
+
+Le dossier `brouillons` de votre dossier personnel contient des fichiers à trier. Vous allez ranger ceux qui méritent d'être conservés, supprimer les autres, puis supprimer le dossier lui-même.
+
+<Callout type="note" title="Commandes utiles" icon="terminal-2">
+
+| Commande                  | Rôle                                                           |
+| :------------------------ | :------------------------------------------------------------- |
+| `mv` _source destination_ | Déplace et/ou renomme le fichier _source_ vers _destination_   |
+| `cp` _source destination_ | Copie le fichier _source_ dans _destination_                   |
+| `rm` _nom_fichier_        | Supprime le fichier _nom_fichier_                              |
+| `rmdir` _nom_dossier_     | Supprime le dossier _nom_dossier_, à condition qu'il soit vide |
+
+</Callout>
+
+Pour les commandes `mv` et `cp`, _source_ et _destination_ sont des chemins.
+Si _destination_ est un dossier existant, le fichier y est placé sous le même nom. Sinon, _destination_ devient le nouveau nom du fichier.
+
+<Callout type="caution">
+
+Il n'y a pas de corbeille dans un terminal. Un fichier supprimé avec `rm` est définitivement perdu.
+
+</Callout>
+
+### Déplacement et copie d'un fichier
+
+<Steps>
+
+1. Placez-vous dans le dossier `brouillons` de votre dossier personnel et listez son contenu. Il doit contenir quatre fichiers.
+
+2. Affichez le contenu du fichier `essai_v2.py`
+
+3. Déplacez le fichier `essai_v2.py` dans le dossier `cours/nsi` de votre dossier personnel, en le renommant `boucle.py`<br />
+   _(Soyez rigoureux sur la saisie du chemin de destination car si le dossier n'existe pas, il pourrait y avoir renommage au lieu de déplacement)_
+
+4. Copiez le fichier `vieille_page.html` dans le dossier `cours/snt/site` de votre dossier personnel, en nommant la copie `travaux.html`
+
+5. Listez le contenu des dossiers `cours/nsi` et `cours/snt/site` pour vérifier que les fichiers `boucle.py` et `travaux.html` s'y trouvent
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+cd ~/brouillons
+ls
+cat essai_v2.py
+mv essai_v2.py ~/cours/nsi/boucle.py
+cp vieille_page.html ~/cours/snt/site/travaux.html
+ls ~/cours/nsi
+ls ~/cours/snt/site
+```
+
+</Callout>
+
+### Suppression d'un fichier et d'un dossier
+
+<Steps>
+
+1. Listez le contenu du dossier `brouillons`, dans lequel vous vous trouvez toujours. Il doit rester les fichiers `a_supprimer.txt`, `essai.py` et `vieille_page.html`.
+
+2. Supprimez ces trois fichiers
+
+3. Placez-vous dans le dossier parent du dossier `brouillons`
+
+4. Supprimez le dossier `brouillons`
+
+5. Listez le contenu de votre dossier personnel pour vérifier que le dossier `brouillons` a disparu
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+ls
+rm a_supprimer.txt
+rm essai.py
+rm vieille_page.html
+cd ..
+rmdir brouillons
+ls
+```
+
+</Callout>
+
+## Droits d'accès
+
+Linux est un système prévu pour plusieurs utilisateurs. Chaque fichier appartient à un utilisateur, son **propriétaire**, et à un **groupe** d'utilisateurs. Des **droits d'accès** précisent ce que chacun peut faire du fichier.
+
+<Callout type="key" title="Droits et catégories d'utilisateurs">
+
+Il existe trois droits.
+
+| Lettre | Droit     | Permet de                            |
+| :----- | :-------- | :----------------------------------- |
+| `r`    | Lecture   | Lire le contenu du fichier           |
+| `w`    | Écriture  | Modifier le contenu du fichier       |
+| `x`    | Exécution | Lancer le fichier comme un programme |
+
+Ces droits sont définis séparément pour trois catégories d'utilisateurs.
+
+| Lettre | Catégorie                        |
+| :----- | :------------------------------- |
+| `u`    | Le propriétaire du fichier       |
+| `g`    | Les membres du groupe du fichier |
+| `o`    | Les autres utilisateurs          |
+
+</Callout>
+
+L'option `-l` de la commande `ls` affiche les droits de chaque fichier.
+
+```text title="Terminal" frame="terminal"
+-rw-r--r-- 1 user user 104  1 déc.  22:43 table.py
+```
+
+La ligne commence par dix caractères. Le premier indique le type de l'élément, `-` pour un fichier et `d` pour un dossier. Les neuf suivants se lisent par groupes de trois.
+
+| Caractères | Catégorie    | Droits sur `table.py`                |
+| :--------- | :----------- | :----------------------------------- |
+| `rw-`      | Propriétaire | Lecture et écriture, pas d'exécution |
+| `r--`      | Groupe       | Lecture seule                        |
+| `r--`      | Autres       | Lecture seule                        |
+
+Un tiret à la place d'une lettre signifie que le droit n'est pas accordé.
+La suite de la ligne donne notamment le propriétaire du fichier (`user`), son groupe (`user`), sa taille en octets et son nom.
+
+<Callout type="note" title="Commandes utiles" icon="terminal-2">
+
+| Commande                       | Rôle                                                              |
+| :----------------------------- | :---------------------------------------------------------------- |
+| `ls -l`                        | Liste le contenu du dossier courant avec les droits d'accès       |
+| `chmod` _droits_ _nom_fichier_ | Modifie les _droits_ d'accès du fichier _nom_fichier_             |
+| `man` _commande_               | Affiche la documentation d'une commande (touche `q` pour quitter) |
+
+</Callout>
+
+Les _droits_ de la commande `chmod` s'écrivent en trois parties : les catégories concernées, le signe `+` pour ajouter ou `-` pour retirer, puis les droits. La lettre `a` désigne les trois catégories à la fois.
+
+| Commande                 | Effet                                              |
+| :----------------------- | :------------------------------------------------- |
+| `chmod u+w notes.txt`    | Ajoute le droit d'écriture au propriétaire         |
+| `chmod go-r notes.txt`   | Retire le droit de lecture au groupe et aux autres |
+| `chmod a+r notes.txt`    | Ajoute le droit de lecture à tous les utilisateurs |
+| `chmod u+x programme.sh` | Ajoute le droit d'exécution au propriétaire        |
+
+### Lecture d'un fichier protégé
+
+<Steps>
+
+1. Placez-vous dans le dossier `prive` de votre dossier personnel
+
+2. Affichez le contenu du fichier `journal.txt`, puis celui du fichier `secret.txt`. Le terminal doit refuser le second affichage avec le message `Permission non accordée`.
+
+3. Listez le contenu du dossier courant avec l'option `-l`. Vous êtes l'utilisateur `user`, propriétaire des deux fichiers. Quels droits le propriétaire a-t-il sur le fichier `journal.txt` ? Et sur le fichier `secret.txt` ?
+
+4. Ajoutez le droit de lecture au propriétaire du fichier `secret.txt`
+
+5. Vérifiez les droits du fichier en utilisant la commande `ls -l`. La ligne du fichier `secret.txt` doit commencer par `-r--------`.
+
+6. Affichez le contenu du fichier `secret.txt`. Le terminal doit maintenant afficher son contenu.
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+cd ~/prive
+cat journal.txt
+cat secret.txt
+ls -l
+chmod u+r secret.txt
+ls -l
+cat secret.txt
+```
+
+</Callout>
+
+### Modification des droits d'un fichier
+
+<Steps>
+
+1. Enlevez les droits en lecture au fichier `journal.txt` pour tous les utilisateurs en utilisant la commande `chmod`
+
+2. Vérifiez les droits du fichier en utilisant la commande `ls -l`. La ligne du fichier `journal.txt` doit commencer par `--w-------`.
+
+3. Affichez le contenu du fichier `journal.txt`. Le terminal doit refuser avec le message `Permission non accordée`.
+
+4. Redonnez les droits en lecture au fichier `journal.txt` à son propriétaire uniquement
+
+5. Affichez de nouveau le contenu du fichier `journal.txt`. Le terminal doit maintenant l'afficher.
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+chmod a-r journal.txt
+ls -l
+cat journal.txt
+chmod u+r journal.txt
+cat journal.txt
+```
+
+</Callout>
+
+### Exécution d'un script
+
+Un **script** est un fichier texte qui contient des commandes. Pour le lancer, il faut avoir le droit d'exécution sur ce fichier, puis écrire son nom précédé de `./`, qui désigne le dossier courant.
+
+<Steps>
+
+1. Placez-vous dans le dossier `projets/pendu` de votre dossier personnel
+
+2. Affichez le contenu du fichier `lancer.sh`. Sa deuxième ligne, `python3 pendu.py`, exécute le programme du jeu du pendu.
+
+3. Lancez le script avec la commande suivante. Le terminal doit refuser avec le message `Permission non accordée`.
+
+   ```bash title="Terminal" frame="terminal"
+   ./lancer.sh
+   ```
+
+4. Listez le contenu du dossier courant avec l'option `-l`. Vérifiez que la lettre `x` n'apparaît pas dans les droits du fichier `lancer.sh`.
+
+5. Ajoutez le droit d'exécution au propriétaire du fichier `lancer.sh`
+
+6. Lancez de nouveau le script avec la même commande et jouez une partie. À chaque tour, tapez une seule lettre minuscule puis validez. Le mot à deviner appartient au vocabulaire de l'informatique et s'écrit sans accent. La partie est perdue à la sixième erreur.
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+```bash title="Terminal" frame="terminal"
+cd ~/projets/pendu
+cat lancer.sh
+./lancer.sh
+ls -l
+chmod u+x lancer.sh
+./lancer.sh
+```
+
+</Callout>
+
+<Callout type="tip" title="Conseil">
+
+Le raccourci <Kbd windows="Ctrl+C" mac="Ctrl+C" /> interrompt un programme en cours d'exécution et rend la main à l'interpréteur.
+
+</Callout>
+
+## Conclusion
+
+### Questionnaire
+
+Afin de vérifier votre compréhension de ces travaux pratiques, veuillez répondre au questionnaire Pronote suivant :
+
+<Steps>
+
+1. Connectez-vous à l'**ENT** : <Link href="https://ent.iledefrance.fr">ent.iledefrance.fr</Link>
+
+2. Accédez à l'application **Pronote**
+
+3. Depuis l'accueil, recherchez le QCM intitulé **NSI1RE02 TP - Interpréteur de commandes**
+
+4. Cliquez sur le bouton **Exécuter le QCM**
+
+</Steps>
