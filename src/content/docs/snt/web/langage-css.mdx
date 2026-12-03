@@ -1,0 +1,791 @@
+---
+title: Langage CSS
+description: Découverte du langage CSS avec Capytale.
+
+sidebar:
+  order: 3
+
+etapes: true
+---
+
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
+import { Image } from "astro:assets";
+import Callout from "@components/Callout.astro";
+import Checklist from "@components/Checklist.astro";
+import Link from "@components/Link.astro";
+
+## Introduction
+
+Le CSS _(Cascading Style Sheets)_ est un langage qui permet de **contrôler l'apparence**
+des éléments d'une page web (couleurs, tailles, positions...).
+C'est un langage très différent du HTML que vous connaissez déjà.
+Vous allez apprendre à l'utiliser dans l'environnement **Capytale**, en mettant en forme la page web d'un film.
+
+## Préparation
+
+Vous avez le choix entre deux pages web à mettre en forme.
+
+<Steps>
+
+1. Connectez-vous à l'activité Capytale de votre choix en cliquant sur l'une des deux cartes ci-dessous :
+
+   <CardGrid>
+     <LinkCard
+       title="WEB - Page thématique"
+       description="La page de votre propre film, que vous avez créée en HTML"
+       href="https://capytale2.ac-paris.fr/web/c/845d-7983402"
+       target="_blank"
+       rel="nofollow noopener noreferrer"
+     />
+     <LinkCard
+       title="WEB - Langage CSS"
+       description="La page du film Les Figures de l'ombre, déjà prête"
+       href="https://capytale2.ac-paris.fr/web/c/37f5-13323668"
+       target="_blank"
+       rel="nofollow noopener noreferrer"
+     />
+   </CardGrid>
+
+2. Choisissez de vous connecter à **Monlycée.net (Île-de-France)**
+
+3. Si demandé, saisissez votre identifiant et votre mot de passe de l'ENT
+
+</Steps>
+
+<Callout type="caution">
+
+Dans cette activité, la plupart des modifications portent sur le fichier `style.css`.
+
+</Callout>
+
+## Premières définitions de styles
+
+### Changement de couleur
+
+Le fichier `index.html` correspond à la page web à mettre en forme.
+L'ensemble des règles de mise en forme CSS sont écrites dans le fichier `style.css`.
+Ce fichier est appelé **feuille de style**.
+
+Pour commencer à styliser la page web, vous allez changer sa couleur de fond :
+
+<Steps>
+
+1. Si ce n'est pas déjà fait, ouvrez le fichier `style.css` en cliquant sur l'onglet correspondant
+
+2. Copiez et collez le code suivant :
+
+   ```css
+   body {
+     background-color: red;
+   }
+   ```
+
+3. Observez le changement dans la zone de prévisualisation à droite
+
+</Steps>
+
+#### Choisir une couleur par son nom
+
+Le langage CSS connaît le nom anglais de nombreuses couleurs, comme `DarkSeaGreen`.
+La liste des noms disponibles se trouve sur <Link href="https://en.wikipedia.org/wiki/web_colors">Wikipedia</Link>.
+
+<Steps>
+
+1. Choisissez un **nom de couleur** dans la liste
+
+2. Modifiez la couleur de la page en remplaçant `red` par ce nom de couleur
+
+</Steps>
+
+#### Choisir une couleur par son code
+
+Les noms de couleur limitent votre choix à une liste.
+Un **code couleur** comme `#ff3870` vous donne plus de liberté, car il permet de définir précisément la couleur de votre choix.
+
+<Steps>
+
+1. Ouvrez le <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Colors/Color_format_converter">sélecteur de couleur de Mozilla</Link>
+
+2. Choisissez votre propre couleur
+
+   <Image
+     src={import("@/assets/images/snt_web_css_selecteur_couleur.png")}
+     alt="Sélecteur de couleur avec un carré de nuances, une barre de teintes et les valeurs R, G et B de la couleur choisie"
+     class="mx-auto block"
+   />
+
+3. Copiez son code couleur au format **HEX**, qui commence par le caractère `#`
+
+4. Modifiez la couleur de la page en remplaçant le nom de couleur par ce **code couleur**
+
+</Steps>
+
+### Changement de taille
+
+Le visuel de l'affiche est beaucoup trop grand et nous souhaitons réduire sa taille.
+Le langage CSS offre la possibilité de modifier les dimensions des éléments de la page.
+Les images sont définies en HTML grâce à la balise `<img>{:html}`. C'est celle-ci que nous allons cibler en CSS.
+
+<Steps>
+
+1. Ouvrez le fichier `style.css` en cliquant sur l'onglet correspondant
+
+2. Ajoutez la règle de style suivante à la feuille de style :
+
+   ```css
+   img {
+     width: 100px;
+   }
+   ```
+
+3. Observez le changement dans la zone de prévisualisation à droite
+
+</Steps>
+
+### Changement de police
+
+Le texte de la page est affiché avec la police par défaut du navigateur.
+Le langage CSS permet de choisir une autre police de caractères pour toute la page.
+Une même règle peut contenir plusieurs déclarations, écrites l'une sous l'autre entre les accolades.
+
+<Steps>
+
+1. Ouvrez le fichier `style.css` en cliquant sur l'onglet correspondant
+
+2. Ajoutez la déclaration `font-family` à la règle `body` déjà présente, sous la déclaration `background-color` :
+
+   ```css {3}
+   body {
+     background-color: #fdf6e3;
+     font-family: sans-serif;
+   }
+   ```
+
+3. Observez le changement dans la zone de prévisualisation à droite. Tout le texte de la page a changé de police
+
+4. Remplacez `sans-serif` par `monospace`, puis par `cursive`, et gardez la police que vous préférez
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+Le code CSS du fichier `style.css` devrait être comparable à celui-ci :
+
+```css
+body {
+  background-color: #fdf6e3;
+  font-family: sans-serif;
+}
+
+img {
+  width: 100px;
+}
+```
+
+</Callout>
+
+## Sélecteur de type
+
+Nous allons étudier plus en détail la feuille de style `style.css` afin de comprendre les principes et la syntaxe du
+langage CSS.
+
+<Callout type="key" title="Cours - Le langage CSS">
+
+Une feuille de style contient un ensemble de **règles**. Chaque règle est constituée de deux parties :
+
+- Un **sélecteur**, qui permet de sélectionner la **balise** de l'élément à mettre en forme
+- Un ensemble de **déclarations** entre accolades `{ }`. Chaque déclaration donne une **valeur** à une **propriété** de mise en forme
+
+<figure class="mx-0">
+
+<Image
+  src={import("@/assets/images/snt_web_css_selecteur_type.svg")}
+  alt="Règle CSS annotée : le sélecteur body, puis entre accolades les déclarations, chacune formée d'une propriété et d'une valeur"
+  class="mx-auto block"
+/>
+
+<figcaption class="mt-2 text-center text-sm text-(--sl-color-gray-3)">
+  Exemple de règle CSS ciblant la balise `body`
+</figcaption>
+
+</figure>
+
+Dans une déclaration, le caractère `:` sépare la propriété de sa valeur et le caractère `;` marque la fin de la déclaration.
+
+Dans le cas ci-dessus, il est question du **sélecteur** `body`.
+Il s'agit d'un **sélecteur de type**, c'est-à-dire qu'il permet de cibler la balise de type `<body>` qui se verra alors appliquer l'ensemble des déclarations définies (marge à 0 et couleur de fond violet).
+
+Vous avez déjà écrit une règle de ce genre. Votre règle `body` donne à la page sa couleur de fond et sa police.
+
+</Callout>
+
+### Lecture d'une règle
+
+Avant d'écrire de nouvelles règles, observez celles que vous avez déjà écrites dans le fichier `style.css`.
+
+<Callout type="question" title="Questions">
+
+1. Quel est le sélecteur de la règle qui modifie la taille de l'affiche ?
+2. Combien de déclarations la règle `body` contient-elle ?
+3. Dans la règle `body`, quelle propriété modifie la police ? Quelle valeur lui avez-vous donnée ?
+
+</Callout>
+
+<Callout type="result" title="Réponses" collapsible>
+
+1. Le sélecteur est `img`.
+2. La règle `body` contient deux déclarations, une pour la couleur de fond et une pour la police.
+3. La propriété est `font-family`. Sa valeur est la police que vous avez gardée, par exemple `sans-serif`.
+
+</Callout>
+
+### Écriture guidée
+
+Vous allez maintenant écrire une règle CSS dont le sélecteur cible la balise `<h1>{:html}` de la page web.
+Celle-ci est utilisée pour structurer le titre principal de la page (le titre du film).
+
+<Steps>
+
+1. Ouvrez le fichier `style.css` en cliquant sur l'onglet correspondant
+
+2. Ajoutez une règle qui change la couleur du titre de la page (balise `<h1>{:html}`) en rouge :
+   - Utilisez la propriété `color`
+   - La couleur souhaitée est `red`
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+La règle CSS à ajouter à la feuille de style est :
+
+```css
+h1 {
+  color: red;
+}
+```
+
+</Callout>
+
+### Écriture en autonomie
+
+Cette fois, seul le résultat attendu est indiqué. Vous devez trouver vous-même le sélecteur, la propriété et la valeur.
+
+<Steps>
+
+1. Ajoutez une règle qui affiche tous les sous-titres de la page en violet
+
+2. Vérifiez le résultat dans la zone de prévisualisation à droite
+
+</Steps>
+
+<Callout type="tip" title="Coup de pouce" collapsible>
+
+En HTML, un sous-titre est défini par la balise `<h2>{:html}`. La couleur violette se nomme `purple`.
+
+</Callout>
+
+<Callout type="result" title="Solution" collapsible>
+
+La règle CSS à ajouter à la feuille de style est :
+
+```css
+h2 {
+  color: purple;
+}
+```
+
+</Callout>
+
+### Portée du sélecteur
+
+<Callout type="question">
+
+Vous n'avez écrit qu'une seule règle pour les sous-titres. Combien de sous-titres de la page ont changé de couleur ?
+
+</Callout>
+
+<Callout type="result" title="Réponse" collapsible>
+
+Tous les sous-titres de la page sont devenus violets.
+La page contient en effet plusieurs balises `<h2>{:html}`, une par sous-titre, toutes au même niveau dans la structure de la page.
+Un sélecteur de type cible **toutes** les balises du même type, quel que soit leur nombre dans la page.
+
+</Callout>
+
+<Checklist>
+
+- Je sais repérer le sélecteur, les propriétés et les valeurs d'une règle CSS
+- Je sais écrire une règle CSS pour mettre en forme une balise donnée
+- Je sais qu'un sélecteur de type cible toutes les balises du même type
+
+</Checklist>
+
+## Sélecteur de classe
+
+Votre règle `h2` a modifié tous les sous-titres de la page en même temps.
+Comment faire pour donner une couleur différente à un seul sous-titre ?
+
+Le sélecteur de type ciblant les balises `<h2>{:html}` ne permet pas de cibler un élément précis.
+Pour cela, il existe un autre sélecteur, le **sélecteur de classe**.
+
+<Callout type="key" title="Cours - Le sélecteur de classe">
+
+Une **classe** est un nom que vous choisissez librement pour désigner les éléments à mettre en forme.
+Son utilisation se fait en deux temps :
+
+- Dans le fichier CSS, vous écrivez une règle dont le sélecteur est le nom de la classe précédé d'un **point**. Ce sélecteur est un **sélecteur de classe**
+- Dans le fichier HTML, vous ajoutez l'attribut `class` aux balises à cibler, avec pour valeur le nom de la classe, cette fois **sans point**
+
+<figure class="mx-0">
+
+<Image
+  src={import("@/assets/images/snt_web_css_selecteur_classe.svg")}
+  alt="Règle CSS annotée dont le sélecteur de classe .titre-jaune, précédé d'un point, cible les balises dont l'attribut class vaut titre-jaune"
+  class="mx-auto block"
+/>
+
+<figcaption class="mt-2 text-center text-sm text-(--sl-color-gray-3)">
+  Exemple de règle CSS ciblant les balises disposant de la classe `titre-jaune`
+</figcaption>
+
+</figure>
+
+Dans l'exemple ci-dessus, le sélecteur `.titre-jaune` ne correspond à aucune balise HTML.
+Il cible tout élément dont la balise dispose de l'attribut `class` avec pour valeur `titre-jaune`.
+
+Une même classe peut être attribuée à plusieurs balises.
+
+</Callout>
+
+### Écriture guidée
+
+Vous allez créer la classe `titre-vert`, puis l'attribuer au premier sous-titre de la page.
+
+<Steps>
+
+1. Ouvrez le fichier `style.css` en cliquant sur l'onglet correspondant
+
+2. Ajoutez la règle de style suivante à la feuille de style :
+
+   ```css
+   .titre-vert {
+     color: green;
+   }
+   ```
+
+3. Ouvrez le fichier `index.html` en cliquant sur l'onglet correspondant
+
+4. Repérez la balise `<h2>{:html}` du premier sous-titre de la page et ajoutez-lui l'attribut `class="titre-vert"{:html}` comme dans cet exemple :
+
+   ```html
+   <h2 class="titre-vert">Texte du sous-titre</h2>
+   ```
+
+5. Observez le changement dans la zone de prévisualisation à droite. Seul le premier sous-titre est devenu vert, les autres sont restés violets
+
+</Steps>
+
+### Réutilisation de la classe
+
+<Steps>
+
+1. Dans le fichier `index.html`, ajoutez l'attribut `class="titre-vert"{:html}` à la balise `<h2>{:html}` du dernier sous-titre de la page
+
+2. Observez le changement dans la zone de prévisualisation à droite. Deux sous-titres sont maintenant verts, alors que vous n'avez écrit qu'une seule règle `.titre-vert`
+
+</Steps>
+
+### Écriture en autonomie
+
+Cette fois, vous créez votre propre classe. Vous devez modifier vous-même les deux fichiers.
+
+<Steps>
+
+1. Choisissez une couleur et un nom de classe, écrit sans espace ni accent, par exemple `titre-orange`
+
+2. Dans le fichier `style.css`, ajoutez la règle qui donne cette couleur aux éléments de votre classe
+
+3. Dans le fichier `index.html`, attribuez votre classe à un sous-titre qui n'est pas encore vert
+
+4. Vérifiez le résultat dans la zone de prévisualisation à droite
+
+</Steps>
+
+<Callout type="tip" title="Coup de pouce" collapsible>
+
+Dans le fichier CSS, le nom de la classe est précédé d'un point. Dans le fichier HTML, il s'écrit sans point.
+
+</Callout>
+
+<Callout type="result" title="Solution" collapsible>
+
+Avec la classe `titre-orange`, la règle CSS à ajouter à la feuille de style est :
+
+```css
+.titre-orange {
+  color: orange;
+}
+```
+
+Dans le fichier `index.html`, la balise du sous-titre choisi devient :
+
+```html
+<h2 class="titre-orange">Texte du sous-titre</h2>
+```
+
+</Callout>
+
+<Checklist>
+
+- Je sais écrire une règle CSS avec un sélecteur de classe
+- Je sais attribuer une classe à une balise HTML avec l'attribut `class`
+- Je sais qu'une même classe peut être attribuée à plusieurs balises
+
+</Checklist>
+
+<Callout type="key" title="Bilan">
+
+Pour qu'un style s'applique à une balise, il faut pouvoir la cibler finement.
+Pour cela, nous avons étudié deux sélecteurs :
+
+- les **sélecteurs de type** qui ciblent un type de balise précis
+- les **sélecteurs de classe** qui ciblent les balises dont l'attribut `class` a une valeur précise
+
+</Callout>
+
+## Association d'un fichier CSS
+
+Le fichier `index.html` correspond à la page web dont le contenu a été défini et structuré à l'aide du langage HTML.
+L'ensemble des règles de mise en forme CSS sont écrites dans le fichier `style.css`. Mais comment se fait l'association de la feuille de style avec la page web ?
+
+L'en-tête du fichier `index.html` contient la ligne surlignée ci-dessous :
+
+{/* prettier-ignore */}
+```html title="index.html" {4}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    ...
+</html>
+```
+
+<Callout type="question">
+
+D'après vous, que se passera-t-il dans la zone de prévisualisation si vous supprimez cette ligne ?
+
+</Callout>
+
+### Suppression de la balise
+
+<Steps>
+
+1. Ouvrez le fichier `index.html` en cliquant sur l'onglet correspondant
+
+2. Supprimez la ligne :
+
+   {/* prettier-ignore */}
+   ```html
+   <link rel="stylesheet" href="style.css">
+   ```
+
+3. Observez le changement dans la zone de prévisualisation à droite
+
+</Steps>
+
+<Callout type="question">
+
+La mise en forme de la page a-t-elle changé ? Son contenu a-t-il changé ?
+
+</Callout>
+
+<Callout type="result" title="Réponse" collapsible>
+
+Toute la mise en forme a disparu (couleurs, police, taille de l'affiche).
+Le contenu, lui, est intact. Les titres, les textes et l'image sont toujours présents.
+
+</Callout>
+
+<Callout type="key" title="Cours - La balise link">
+
+La balise `<link>{:html}` associe une feuille de style à une page web.
+Elle se place dans l'en-tête de la page, entre les balises `<head>{:html}` et `</head>{:html}`, et possède deux attributs :
+
+- `rel="stylesheet"{:html}` indique que le fichier associé est une feuille de style
+- `href="style.css"{:html}` donne le nom du fichier CSS à utiliser
+
+Le contenu de la page et sa mise en forme sont ainsi séparés.
+Le fichier HTML définit le **contenu** de la page et sa structure, le fichier CSS définit sa **présentation**.
+
+</Callout>
+
+### Rétablissement de la balise
+
+<Steps>
+
+1. Dans le fichier `index.html`, réécrivez vous-même la balise `<link>{:html}` dans l'en-tête, à l'endroit où elle se trouvait
+
+2. Vérifiez que la page a retrouvé sa mise en forme dans la zone de prévisualisation à droite
+
+</Steps>
+
+<Callout type="result" title="Solution" collapsible>
+
+L'en-tête du fichier `index.html` doit de nouveau contenir la balise `<link>{:html}` :
+
+{/* prettier-ignore */}
+```html title="index.html" {2}
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+```
+
+</Callout>
+
+### Erreur sur le nom du fichier
+
+<Steps>
+
+1. Dans la balise `<link>{:html}`, remplacez le nom `style.css` par `styles.css`
+
+2. Observez le changement dans la zone de prévisualisation à droite. La mise en forme a de nouveau disparu, car aucun fichier ne porte ce nom
+
+3. Corrigez le nom du fichier pour retrouver la mise en forme
+
+</Steps>
+
+<Checklist>
+
+- Je sais à quoi sert la balise `<link>`
+- Je sais où se place la balise `<link>` dans une page web
+- Je sais distinguer le contenu d'une page de sa mise en forme
+
+</Checklist>
+
+## Expérimentation
+
+Pour terminer ces travaux pratiques, vous allez tester de nouvelles propriétés CSS dans votre feuille de style.
+Chaque fiche ci-dessous présente une propriété, un exemple à recopier dans le fichier `style.css` et des valeurs à essayer.
+Choisissez les fiches qui vous intéressent, dans l'ordre que vous voulez.
+
+<Callout type="tip" title="Conseil">
+
+Si votre feuille de style contient déjà une règle avec le même sélecteur, ajoutez seulement la déclaration entre ses accolades au lieu de recopier toute la règle.
+
+</Callout>
+
+### Texte
+
+#### Alignement du texte
+
+La propriété `text-align` aligne le texte à gauche, au centre ou à droite.
+
+```css
+h1 {
+  text-align: center;
+}
+```
+
+Valeurs à essayer : `left`, `center`, `right`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/text-align">`text-align`</Link>.
+
+#### Taille du texte
+
+La propriété `font-size` fixe la taille des caractères, ici en pixels.
+
+```css
+h1 {
+  font-size: 60px;
+}
+```
+
+Valeurs à essayer : `20px`, `40px`, `80px`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/font-size">`font-size`</Link>.
+
+#### Soulignement
+
+La propriété `text-decoration` ajoute un trait sous le texte, au-dessus ou en travers.
+
+```css
+h2 {
+  text-decoration: underline;
+}
+```
+
+Valeurs à essayer : `underline`, `overline`, `line-through`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/text-decoration">`text-decoration`</Link>.
+
+#### Majuscules
+
+La propriété `text-transform` affiche le texte en majuscules ou en minuscules, sans modifier le fichier HTML.
+
+```css
+h1 {
+  text-transform: uppercase;
+}
+```
+
+Valeurs à essayer : `uppercase`, `lowercase`, `capitalize`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/text-transform">`text-transform`</Link>.
+
+#### Espacement des lettres
+
+La propriété `letter-spacing` écarte les lettres les unes des autres, comme sur une affiche de cinéma.
+
+```css
+h1 {
+  letter-spacing: 8px;
+}
+```
+
+Valeurs à essayer : `2px`, `8px`, `20px`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/letter-spacing">`letter-spacing`</Link>.
+
+### Boîtes
+
+Pour le navigateur, chaque élément de la page est une boîte rectangulaire. Les propriétés suivantes modifient cette boîte.
+
+#### Bordure
+
+La propriété `border` trace un cadre autour d'un élément. Elle attend trois valeurs, l'épaisseur du trait, son style et sa couleur.
+
+```css
+img {
+  border: 4px solid black;
+}
+```
+
+Styles à essayer à la place de `solid` : `dashed`, `dotted`, `double`. Changez aussi l'épaisseur et la couleur.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/border">`border`</Link>.
+
+#### Coins arrondis
+
+La propriété `border-radius` arrondit les coins d'un élément.
+
+```css
+img {
+  border-radius: 20px;
+}
+```
+
+Valeurs à essayer : `5px`, `20px`, `50%`. Que devient l'affiche avec la valeur `50%` ?
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/border-radius">`border-radius`</Link>.
+
+#### Marges
+
+La propriété `padding` ajoute de l'espace à l'intérieur de la boîte, entre le texte et son bord. La propriété `margin` ajoute de l'espace à l'extérieur, entre la boîte et ses voisines. La couleur de fond rend la boîte visible.
+
+```css
+h2 {
+  background-color: lavender;
+  padding: 10px;
+  margin: 30px;
+}
+```
+
+Modifiez une seule des deux valeurs à la fois, par exemple `0px` puis `50px`, pour repérer ce que chacune change.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/padding">`padding`</Link> et <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/margin">`margin`</Link>.
+
+### Effets
+
+#### Ombre du texte
+
+La propriété `text-shadow` ajoute une ombre au texte. Elle attend quatre valeurs, le décalage vers la droite, le décalage vers le bas, le flou et la couleur de l'ombre.
+
+```css
+h1 {
+  text-shadow: 2px 2px 4px gray;
+}
+```
+
+Pour un effet néon, essayez `0 0 10px red`. L'ombre n'est plus décalée, elle entoure le texte d'un halo de sa propre couleur.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/text-shadow">`text-shadow`</Link>.
+
+#### Ombre de l'affiche
+
+La propriété `box-shadow` ajoute une ombre à la boîte d'un élément. Elle attend les mêmes valeurs que `text-shadow`. L'affiche semble alors décollée de la page.
+
+```css
+img {
+  box-shadow: 5px 5px 15px gray;
+}
+```
+
+Valeurs à essayer : `0 0 20px purple`, `10px 10px 0 black`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/box-shadow">`box-shadow`</Link>.
+
+#### Dégradé de couleurs
+
+La fonction `linear-gradient` crée un dégradé entre plusieurs couleurs. Elle s'utilise avec la propriété `background`, ici pour transformer le titre en bandeau.
+
+```css
+h1 {
+  background: linear-gradient(to right, gold, orange);
+  padding: 10px;
+}
+```
+
+Remplacez `to right` par `to bottom`, changez les couleurs, puis ajoutez une troisième couleur après une virgule.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/gradient/linear-gradient">`linear-gradient`</Link>.
+
+#### Animation au survol
+
+Le sélecteur `img:hover` cible l'affiche seulement quand le pointeur de la souris passe dessus. La propriété `transform` agrandit alors l'affiche, et la propriété `transition` rend ce changement progressif.
+
+```css
+img {
+  transition: transform 0.3s;
+}
+
+img:hover {
+  transform: scale(1.5);
+}
+```
+
+Valeurs à essayer pour `transform` : `scale(2)`, `rotate(10deg)`, `rotate(360deg)`. Changez aussi la durée `0.3s`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/:hover">`:hover`</Link> et <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/transform">`transform`</Link>.
+
+#### Filtre sur l'affiche
+
+La propriété `filter` applique un effet à une image. Dans cet exemple, l'affiche est en noir et blanc et retrouve ses couleurs au survol.
+
+```css
+img {
+  filter: grayscale(1);
+}
+
+img:hover {
+  filter: none;
+}
+```
+
+Filtres à essayer à la place de `grayscale(1)` : `sepia(1)`, `blur(3px)`, `invert(1)`.
+
+Pour aller plus loin, consultez la documentation de Mozilla sur <Link href="https://developer.mozilla.org/fr/docs/Web/CSS/filter">`filter`</Link>.
+
+### Défi
+
+Donnez à votre page le style qui correspond à l'ambiance de votre film.
+Cochez chaque case quand la condition est remplie.
+
+<Checklist title="Défi relevé ?">
+
+- J'ai utilisé au moins une propriété de la famille Texte
+- J'ai utilisé au moins une propriété de la famille Boîtes
+- J'ai utilisé au moins un effet
+- Ma page reste agréable à lire
+
+</Checklist>
