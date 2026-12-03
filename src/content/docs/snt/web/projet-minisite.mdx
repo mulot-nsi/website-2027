@@ -1,0 +1,460 @@
+---
+title: Projet - Minisite web
+description: Création d'un minisite web.
+
+sidebar:
+  order: 4
+
+etapes: true
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Image } from "astro:assets";
+import { Kbd } from "starlight-kbd/components";
+import Callout from "@components/Callout.astro";
+import Link from "@components/Link.astro";
+
+## Introduction
+
+Ce projet a pour finalité la création d'un minisite web. Il peut être réalisé seul ou en équipe (3 élèves maximum).
+Les contraintes techniques doivent être respectées et impliquent la présence de certaines balises.
+Le site doit disposer d'un nombre minimum de pages, variable selon la taille de l'équipe :
+
+| Taille   | Nombre de pages web                                |
+| :------- | :------------------------------------------------- |
+| 1 élève  | 2 pages minimum (1 page d'accueil et 1 sous-page)  |
+| 2 élèves | 3 pages minimum (1 page d'accueil et 2 sous-pages) |
+| 3 élèves | 4 pages minimum (1 page d'accueil et 3 sous-pages) |
+
+Vous êtes libres du choix du sujet traité par votre site sous réserve qu'il n'y ait aucune infraction à la loi.
+Pour en savoir plus sur les infractions potentielles, consultez la page
+
+<Link href="https://www.service-public.fr/particuliers/vosdroits/F32075">
+  Responsabilité des contenus publiés sur internet : quelles sont les règles ?
+</Link>
+
+<Callout type="note" title="Un peu d'inspiration ?">
+
+Pour avoir un aperçu du travai attendu,
+vous pouvez consulter les minisites réalisés par les élèves des précédentes années à l'adresse :
+
+<Link href="https://minisites.mulot-nsi.fr/">
+  https://minisites.mulot-nsi.fr
+</Link>
+
+</Callout>
+
+<Callout type="danger" title="Important avant de commencer">
+
+Pour réaliser ce projet dans de bonnes conditions, vous devez avoir réussi et compris les travaux pratiques suivants :
+
+- [Le langage HTML - Activité 3 _(création d'une page web)_](/snt/web/langage-html/)
+- [Le langage CSS - Activité 1A _(mise en forme d'une page web)_](/snt/web/langage-css/)
+
+</Callout>
+
+## Préparation
+
+### Espace de travail
+
+Vous allez créer les dossiers nécessaires à accueillir le projet de minisite.
+Notez que ceux-ci ont probablement tous été déjà créés dans le cadre des travaux pratiques.
+
+<Tabs>
+<TabItem label="Ordinateur portable" icon="laptop">
+
+<Steps>
+
+1. Lancez l'application **Explorateur de fichiers**
+2. Dans le dossier `Document`, s'il n'y a pas de dossier nommé `SNT`, créez-le
+3. Dans le dossier `SNT`, s'il n'y a pas de dossier `web`, créez-le
+
+</Steps>
+
+</TabItem>
+<TabItem label="Ordinateur fixe" icon="desktop">
+
+<Steps>
+
+1. Depuis le bureau, double-cliquez sur l'icône intitulée **Zone personnelle**
+2. Dans la **zone personnelle**, s'il n'y a pas de dossier nommé `SNT`, créez-le
+3. Dans le dossier `SNT`, s'il n'y a pas de dossier `web`, créez-le
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+### Téléchargement des fichiers
+
+Votre minisite ne sera pas construit à partir de zéro. Une version d'amorçage est disponible en téléchargement.
+Il comporte une page d'accueil, une sous-page et quelques éléments mis en forme grâce à une feuille de style CSS
+indépendante.
+
+**Étape 1 - Récupération du site d'amorçage**
+
+<Steps>
+
+1. Téléchargez le fichier ZIP contenant les fichiers d'amorçe du projet : <a href="/files/snt/SNT02_PRJ_MINISITE.zip" download="SNT02_PRJ_MINISITE.zip">télécharger</a>
+2. Ouvrez le fichier ZIP<br/>_(le navigateur l'ouvre automatiquement ou cliquez sur le fichier téléchargé)_
+3. Sélectionnez le dossier `init`
+4. Copiez le dossier `init` <Kbd windows="Ctrl+C" mac="Cmd+C" />
+5. Collez le dossier `init` dans le dossier `SNT\Web` <Kbd windows="Ctrl+V" mac="Cmd+V" />
+
+</Steps>
+
+**Étape 2 - Renommage du dossier**
+
+Renommez le dossier `init` en « _nom_**\_minisite** »
+où _nom_ correspond au nom de famille de chaque élève du projet écrit en **minuscules**.
+
+Exemple : si le minisite était réalisé par **Tim Berners-Lee** et **Robert Cailliau**,
+le dossier s'intitulerait `berners_lee_cailliau_minisite`
+
+Les fichiers fournis comme point de départ pour la création de votre minisite sont les suivants :
+
+| Fichier             | Description                                                              |
+| :------------------ | :----------------------------------------------------------------------- |
+| `index.html`        | contient le code HTML de la page d'accueil                               |
+| `style.css`         | contient le code CSS de mise en forme                                    |
+| `page-exemple.html` | contient le code HTML d'une sous-page. Il sera nécessaire de le renommer |
+
+### Logiciels
+
+Pour visualiser les pages, vous utiliserez un navigateur Web comme Chrome, Firefox ou Edge.
+Le contenu des pages peut être modifié à l'aide de l'application **Bloc-notes** de Windows.
+Ce n'est cependant pas l'application la plus ergonomique et on lui préfèrera le logiciel **Notepad++**.
+
+<Callout type="danger" title="Important">
+
+Notepad++ est **installé sur votre ordinateur portable** et les ordinateurs du lycée, cherchez-le dans vos applications.
+
+Si l'application est en anglais, vous pouvez la passer en français en allant dans **Settings** puis **Preferences...** et choisir _« Français »_ au niveau du champ **Localization**
+
+</Callout>
+
+<Callout type="note" title="Installation du logiciel Notepad++ (si nécessaire)" collapsible>
+
+**Étape 1 - Récupération du logiciel**
+
+<Steps>
+
+1. Téléchargez <Link href="https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.7.1/npp.8.7.1.portable.x64.zip">Notepad++ v8.7.1 **version portable** (zip)</Link>
+2. Lancez l'application **Explorateur de fichiers**
+3. Rendez-vous dans le dossier `Téléchargenment`
+4. Faites un **clic-droit** sur `npp.8.7.1.portable.x64.zip` et choisir l'option **Extraire tout...**
+5. Supprimez le fichier `npp.8.7.1.portable.x64.zip`
+
+</Steps>
+
+**Étape 2 - Lancement et configuration du logiciel**
+
+<Steps>
+
+1. Lancez l'application `notepad++.exe` depuis le dossier `npp.8.7.1.portable.x64`
+2. Passez l'application en français en allant dans **Settings** puis **Preferences...** et choisir _Français_ au niveau du champ **Localization**
+
+</Steps>
+
+</Callout>
+
+## Développement
+
+### Modification des fichiers
+
+Vous allez maintenant ouvrir les fichiers du projet avec **notepad++** et visualiser la page d'accueil dans un navigateur.
+L'objectif est de commencer la réalisation de votre minisite.
+
+**Étape 1 - Ouverture des fichiers sources**
+
+<Steps>
+
+1. Lancez **Notepad++**
+2. Cliquez sur **Fichier > Ouvrir...** <Kbd windows="Ctrl+O" mac="Cmd+O" />
+3. Rendez-vous dans le dossier de votre minisite
+4. Ouvrez les fichiers `index.html`, `page-exemple.html` et `style.css`
+5. Gardez Notepad++ ouvert
+
+</Steps>
+
+**Étape 2 - Visualisation de la page d'accueil**
+
+<Steps>
+
+1. Lancez l'application **Explorateur de fichiers**
+2. Rendez-vous dans le dossier de votre minisite
+3. Double-cliquez sur le fichier `index.html` pour qu'il s'ouvre dans un navigateur
+4. Gardez le navigateur ouvert
+
+</Steps>
+
+<Callout type="danger" title="Démarrage des développements">
+
+Vous formerez les groupes de projet en dehors cette séance.
+En attendant, commencez votre minisite sur le thème de votre choix !
+Vous êtes libres de tout modifier, effacer, ajouter...
+
+L'objectif est maintenant de vous familiariser avec la programmation web avant de travailler en autonomie :
+
+1. Commencez par changer le titre de la page
+2. Ajoutez du texte et supprimez des éléments qui ne vous interessent pas
+3. Modifiez l'image et sa taille
+4. Modifiez les couleurs et les styles
+
+</Callout>
+
+### Contraintes à respecter
+
+#### Page d'accueil
+
+La page d'accueil de votre minisite correspond au fichier `index.html`.
+Vous êtes libre de la modifier entièrement. Elle devra cependant contenir au minimum les éléments suivants :
+
+<Callout type="key" title="Balises obligatoires sur la page d'accueil">
+
+- Un titre de page (visible au niveau de l'onglet du navigateur et géré par la balise `<title>{:html}`)
+- Un titre principal (balise `<h1>{:html}`)
+- Au moins un paragraphe de texte (balise `<p>{:html}`)
+- Un ou plusieurs liens vers d'autres pages de votre site (balise `<a>{:html}`)
+- Un ou plusieurs liens vers des sites externes (balise `<a>{:html}`)
+- Au moins une image (balise `<img>{:html}`)
+- Indiquer le nom de chaque des auteurs de la page via la métadonnée `author`<br/>
+  (balise `<meta name="author" content="nom des auteurs">{:html}` située dans `<head>{:html}`)
+
+</Callout>
+
+<Callout type="danger" title="Attention à la gestion des images">
+
+Les images doivent être locales. Vous devez les télécharger et les placer dans le même dossier que votre page web pour l'utiliser.
+Vous devez les renommer pour passer leur nom de fichier en minuscules.
+
+Pour insérer une image sur une page web, il suffira simplement d'écrire le nom du fichier dans l'attribut `src` de la balise `<img>{:html}`.
+
+</Callout>
+
+#### Sous-pages
+
+Les sous-pages correspondent au fichier `page-exemple.html` et à toutes les autres pages web que vous pourriez ajouter
+et nommer librement.
+
+<Callout type="danger" title="Renommer et modifier les exemples">
+
+Attention, le fichier `page-exemple.html` est un exemple, vous devez le renommer et modifier son contenu.
+
+</Callout>
+
+Les sous-pages devront impérativement disposer des éléments suivants :
+
+<Callout type="key" title="Balises obligatoires sur les sous-pages">
+
+- Un titre de page (visible au niveau de l'onglet du navigateur et géré par la balise `<title>{:html}`)
+- Un titre principal (balise `<h1>{:html}`)
+- Un paragraphe de texte (balise `<p>{:html}`)
+- D'un lien de retour vers la page d'accueil de votre site (balise `<a href="index.html">...</a>{:html}`)
+- Indiquer le nom de chaque des auteurs de la page via la métadonnée `author`<br/>
+  (balise `<meta name="author" content="nom des auteurs">{:html}` située dans `<head>{:html}`)
+
+</Callout>
+
+#### Mise en forme CSS
+
+Les pages web sont associées au fichier `style.css` qui contient le code CSS permettant la mise en forme des éléments.
+Pour rappel, l'association entre une page web et le fichier `style.css` s'effectue à l'aide d'une
+balise `<link>{:html}` à placer à l'intérieur des balises `<head> ... </head>{:html}` :
+
+{/* prettier-ignore */}
+```html
+<head>
+    ...
+    <link href="style.css" rel="stylesheet">
+    ...
+</head>
+```
+
+#### Enrichissement du site
+
+Tout en conservant les minimums demandés, vous pouvez consulter les contenus suivants afin d'enrichir vos pages :
+
+- <Link href="https://openclassrooms.com/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3/8061298-changez-lapparence-du-texte">
+    Apparence du texte
+  </Link>
+- <Link href="https://openclassrooms.com/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3/8061312-ajoutez-de-la-couleur-et-un-fond">
+    Couleur et fond
+  </Link>
+- <Link href="https://openclassrooms.com/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3/8061337-creez-des-bordures-et-des-ombres">
+    Bordures et ombres
+  </Link>
+- <Link href="https://developer.mozilla.org/fr/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML">
+    Images
+  </Link>
+
+## Envoi du travail
+
+### Création d'un fichier ZIP
+
+Pour faciliter l'envoi de plusieurs fichiers et dossiers, il est possible de tous les regrouper dans un unique fichier
+au format ZIP. Suivez les instructions selon l'ordinateur utilisé :
+
+<Tabs>
+<TabItem label="Ordinateur portable" icon="laptop">
+
+<Steps>
+
+1. Lancez l'application **Explorateur de fichiers** <Kbd windows="Win+E" mac="Win+E" />
+2. Accédez au dossier `SNT\web` _(ou le dossier contenant le dossier de votre minisite)_
+3. Ajoutez le mot-clé **public** au dossier de votre minisite si vous souhaitez qu'il soit potentiellement mis en ligne.<br/>
+   Exemple: `berners_lee_cailliau_minisite` deviendrait `berners_lee_cailliau_minisite_public`
+4. Effectuez un clic droit sur le dossier `xxx_minisite` afin d'afficher son menu contextuel
+5. Choisissez l'option **Compresser vers... ▸ Fichier ZIP**
+
+</Steps>
+
+</TabItem>
+<TabItem label="Ordinateur fixe" icon="desktop">
+
+<Steps>
+
+1. Lancez l'application **Explorateur de fichiers**
+2. Depuis votre dossier personnel, accédez au dossier `SNT\web`
+3. Ajoutez le mot-clé **public** au dossier de votre minisite si vous souhaitez qu'il soit potentiellement mis en ligne.<br/>
+   Exemple: `berners_lee_cailliau_minisite` deviendrait `berners_lee_cailliau_minisite_public`
+4. Effectuez un clic droit sur le dossier `xxx_minisite` afin d'afficher son menu contextuel
+5. Choisissez l'option **Envoyer vers ▸ Dossier compressé**
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+<Callout type="danger" title="Attention au poids du fichier ZIP">
+
+Attention, votre fichier ZIP doit faire **5 Mo maximum** sans quoi il ne vous sera pas possible de le déposer sur Pronote.
+Vous devez donc être attentif au poids des médias (images, vidéos, sons) ajoutés à votre minisite.
+
+</Callout>
+
+### Envoi du fichier ZIP
+
+Une fois votre fichier ZIP créé, vous pouvez le déposer sur Pronote.
+
+<Steps>
+
+1. Connectez-vous à l'ENT : <Link href="https://monlycee.net/">https://monlycee.net/</Link>
+2. Accédez à l'application **Pronote**
+3. Depuis l'accueil, recherchez le devoir **SNT02 Projet - Mini-site web**
+4. Cliquez sur le bouton **Déposer ma copie**
+5. Cliquez sur le bouton **Un seul fichier (\*.pdf, \*.doc, ...)**
+6. Déposez votre fichier ZIP
+
+</Steps>
+
+## Questions fréquentes
+
+### Création du minisite
+
+<Callout type="note" title="J'ai des difficultés avec le langage HTML et CSS">
+
+Avez-vous bien effectué, terminé et compris les travaux pratiques dédiés à ces langages ?
+
+**Introduction au langage HTML**<br/>
+Travaux pratiques consistant à créer une page web sur votre film préféré.<br/>
+[Énoncé](/snt/web/langage-html/) - <Link href="https://tube-sciences-technologies.apps.education.fr/w/x7WEXEZSC76MU3V6JDAVHP">Correction</Link>
+
+**Introduction au langage CSS**<br/>
+Travaux pratiques consistant à mettre en forme une page Web depuis l'environnement de programmation Capytale.<br/>
+[Énoncé](/snt/web/langage-css/) - <Link href="https://tube-sciences-technologies.apps.education.fr/w/dppjRMyWvtj39SSYaVThYs">Correction</Link>
+
+</Callout>
+
+<Callout type="note" title="Comment ajouter des pages à mon minisite web ?">
+
+Pour créer une page supplémentaire à votre site, vous devez :
+
+- Créer un nouveau fichier HTML
+- Créer un lien hypertexte vers ce nouveau fichier depuis la page d'accueil (fichier `index.html`)
+
+C'est ce qui vous est proposé en exemple avec le fichier `page-exemple.html` et le lien hypertexte présent sur la page d'accueil dont voici le code pour rappel :
+
+```html
+<a href="page-exemple.html">Lien hypertexte</a> vers une page intérieure.
+```
+
+</Callout>
+
+### Envoi du minisite
+
+<Callout type="note" title="Comment créer un fichier ZIP ?">
+
+Tout est détaillé dans l'énoncé du projet :
+[Envoi du travail](#envoi-du-travail)<br/>
+En cas de difficultés, beaucoup de vos camarades s'en sortent très bien. Demandez-leur !
+
+</Callout>
+
+<Callout type="note" title="Nous avons fait le site à plusieurs, qui doit déposer le fichier ZIP ?">
+
+Un seul membre de votre groupe doit déposer le fichier. Veillez à bien renseigner le nom des membres à deux endroits :
+
+- Le nom du dossier de votre minisite
+- Le ou les auteurs de chaque page (attribut `content` de la balise `<meta name="author" content="ICI">{:html}`)
+
+Attention, quoi que vous puissiez dire, si le projet ne contient aucune mention écrite me permettant de vous relier à lui, c'est **ZÉRO**.
+
+</Callout>
+
+<Callout type="note" title="J'ai déposé mon site sur Pronote, mais quand je vérifie, tout est cassé ! Pourquoi ?">
+
+Pour vérifier votre dépôt sur Pronote, téléchargez-le et **décompressez-le** (Fonction _« Extraire tout... »_ de l'explorateur de fichiers).
+Si vous le visualisez directement depuis le fichier ZIP, votre minisite apparaîtra systématiqement sans image et sans style .
+
+</Callout>
+
+<Callout type="note" title="Je ne peux pas déposer mon site, il est trop volumineux. Comment faire ?">
+
+Le fichier ZIP de votre site ne doit pas dépasser 5Mo. Si c'est le cas, plusieurs options s'offre à vous :
+
+- Faites le ménage et supprimez tous les fichiers inutiles
+- Réduisez la taille des images en utilisant l'application « **Photo** » de Windows.
+  Celle-ci se lance automatiquement lorsque vous double-cliquez sur une image depuis l'explorateur de fichiers.
+  Cette application dispose de la fonctionnalité « **Redimensionner l'image** » disponible en cliquant sur l'icône « **...** »
+
+<Image
+  src={import("@/assets/images/snt_web_application_photo.png")}
+  alt="Fenêtre Redimensionner de l'application Photos de Windows, avec la largeur et la hauteur en pixels, la qualité et le type de fichier"
+  class="mx-auto block"
+/>
+
+Si vous êtes bloqué, vous pouvez toujours transmettre votre minisite autrement mais **vous perdrez des points**.
+Vous pouvez :
+
+- Déposer le fichier ZIP dans le casier de l'ENT
+- Ajouter le fichier ZIP en pièce jointe d'un email _(20 Mo maximum)_
+
+</Callout>
+
+## Critères d'évaluation
+
+<Callout type="result" title="Livrable">
+
+- Déposé sur Pronote à l'heure
+- Envoyé sous forme d'un fichier ZIP
+- Nom du dossier du minisite correct
+
+</Callout>
+
+<Callout type="result" title="Équipe">
+
+- Nom de chaque membre indiqué en méta-données des pages (indiqué même si vous travaillez seul)
+- Respect de la contrainte du nombre de pages
+
+</Callout>
+
+<Callout type="result" title="Programmation">
+
+- Suppression des fichiers exemple (`earth.jpg` et `page-exemple.html`)
+- Nom de tout fichier en minuscules et sans accents
+- Qualité du code HTML
+- Qualité du code CSS
+- Investissement général
+
+</Callout>
