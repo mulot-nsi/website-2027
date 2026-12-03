@@ -8,6 +8,7 @@ sidebar:
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
+import { Image } from "astro:assets";
 import Link from "@components/Link.astro";
 
 Voici les instructions concernant l'évaluation, ainsi que ce qu'il faut faire une fois l'évaluation terminée.
@@ -101,7 +102,14 @@ Cette activité n'est **pas notée**. Elle sert d'introduction à la prochaine t
 <Steps>
 
 1. Rendez-vous sur <Link href="https://www.wooclap.com/fr/">wooclap.com</Link>.
-2. Saisissez le code d'accès **MLTSNT20**.
+2. Saisissez le code de l'événement **MLTSNT20**, puis cliquez sur **Rejoignez un événement**.
+
+   <Image
+     src={import("@/assets/images/snt_web_wooclap_code.png")}
+     alt="Zone de saisie du code de l'événement sur Wooclap, suivie du bouton Rejoignez un événement"
+     class="mx-auto block"
+   />
+
 3. Saisissez comme pseudonyme votre prénom suivi de la première lettre de votre nom.
 4. Patientez le temps que le professeur lance l'activité.
 
