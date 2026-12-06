@@ -57,6 +57,24 @@ Chaque sous-section `###` suit le même déroulé :
 
 La dernière sous-section peut se terminer par une correction repliable.
 
+Quand l'élève complète un code déjà en place, le bloc montre le contexte et marque les lignes à
+ajouter avec `ins={…}` sur la ligne d'ouverture. Elles s'affichent en vert, avec un `+` dans la
+marge. L'étape dit « Ajoutez… » et non « Implémentez… », pour que l'élève ne modifie pas les
+lignes voisines.
+
+````mdx
+```python title="multiplication.py" icon="python" ins={5-6}
+def multiplication(x, y):
+    """
+    --- Docstring ---
+    """
+    assert isinstance(y, int)
+    assert y >= 0
+
+    # --- Code ---
+```
+````
+
 ### Mise en application
 
 ```mdx
@@ -78,9 +96,30 @@ Vous allez maintenant appliquer les concepts découverts dans le cadre de l'acti
 ```
 
 - Les étapes reprennent aussi les acquis des TP précédents (documentation, tests).
+- L'élève écrit d'abord l'algorithme en pseudo-code sur une feuille de brouillon, puis
+  l'implémente une fois qu'il est au point. L'étape du brouillon contient la correction de
+  l'algorithme dans un encadré replié, indenté de 3 espaces sous l'étape. Cette correction ne
+  donne que l'algorithme, pas ce que les étapes suivantes demandent de trouver.
 - Une aide sur un point hors sujet du TP se place après la consigne, dans un
   `<Callout type="tip" title="…">` par point.
-- Pas de correction, sauf demande.
+- Pas de correction du code Python, sauf demande.
+
+````mdx
+4. Sur une feuille de brouillon, écrivez l'algorithme de la fonction en pseudo-code
+
+   <Callout type="result" title="Correction de l'algorithme" collapsible>
+
+   ```text
+   reste ← a
+   quotient ← 0
+   Tant que reste ≥ b :
+      reste ← reste - b
+      quotient ← quotient + 1
+   renvoyer quotient
+   ```
+
+   </Callout>
+````
 
 ### Auto-vérification
 
@@ -110,7 +149,13 @@ Employer toujours les mêmes mots, pour que l'élève retrouve ce qu'il voit à 
 - S'en tenir au programme de la classe et à ce que les pages précédentes ont introduit. Pas
   d'annotations de type.
 - Une _docstring_ décrit la fonction, puis chaque paramètre sous la forme `nom -- Description`,
-  puis, selon le TP, l'algorithme en pseudo-code et les tests.
+  puis, selon le TP, les tests. Elle s'adresse à celui qui appelle la fonction : elle dit ce
+  que fait la fonction, pas comment.
+- L'algorithme n'est jamais dans la _docstring_. Dans l'activité guidée, il est donné en
+  pseudo-code dans l'étape d'implémentation (« Implémentez l'algorithme suivant en Python : »),
+  dans un bloc `text` indenté de 3 espaces.
+- Dans le pseudo-code, les variables portent des noms explicites (`total`, `reste`,
+  `quotient`), et la fonction ne porte pas le nom d'une de ses variables.
 
 ```python
 def multiplication(x, y):
@@ -119,12 +164,6 @@ def multiplication(x, y):
 
     x -- Nombre
     y -- Entier positif ou nul
-
-    Algorithme :
-       total ← 0
-       Répéter y fois :
-          total ← total + x
-       renvoyer total
 
     >>> multiplication(2, 3)
     6
