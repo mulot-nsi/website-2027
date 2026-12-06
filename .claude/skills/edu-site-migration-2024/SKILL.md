@@ -71,25 +71,29 @@ ouvrante et avant la fermante.
 
 ## Autres éléments
 
-| MkDocs                                            | Starlight                                                                           |
-| :------------------------------------------------ | :---------------------------------------------------------------------------------- |
-| `# Titre` (H1)                                    | supprimé : devient `title` du frontmatter                                           |
-| frontmatter `title`/`description`                 | repris, `description` terminée par un point ; `etapes: true` pour un TP en étapes   |
-| `[:material-…: texte](url)` externe               | `<Link href="url">texte</Link>` (icône supprimée)                                   |
-| `{:target="_blank"}`                              | supprimé (`Link` s'en charge)                                                       |
-| liste numérotée d'instructions                    | `<Steps>`                                                                           |
-| `=== "Onglet"` (plusieurs onglets de contenu)     | `<Tabs>` / `<TabItem label="…" icon="…">`                                           |
-| `=== "Onglet"` ne contenant que des blocs de code | `:::code-tabs` avec `label="…"` sur chaque bloc                                     |
-| onglet unique `=== ":material-console: Console"`  | bloc seul : ` ```python title="Console" frame="terminal" ` (`pycon` absent du site) |
-| sortie console non Python (traceback, doctest)    | ` ```text title="Console" frame="terminal" `                                        |
-| code d'un fichier                                 | ` ```python title="fichier.py" icon="python" `                                      |
-| `` `#!python code` ``                             | `` `code{:python}` `` (suffixe **dans** les backticks)                              |
-| `++ctrl+s++`, `<kbd>…</kbd>`                      | `<Kbd windows="Ctrl+S" mac="Cmd+S" />` (`starlight-kbd/components`)                 |
-| `<figure markdown>` autour d'un tableau           | tableau Markdown seul                                                               |
-| `<figure markdown>` + image                       | `<Image … class="mx-auto block" />`                                                 |
-| `<div class="grid cards">`                        | `<CardGrid>` / `<LinkCard>` de Starlight                                            |
-| `<i class="icon …">`, `:fontawesome-…:`           | supprimé                                                                            |
-| `*texte*`                                         | `_texte_` (Prettier)                                                                |
+| MkDocs                                            | Starlight                                                                                  |
+| :------------------------------------------------ | :----------------------------------------------------------------------------------------- |
+| `# Titre` (H1)                                    | supprimé : devient `title` du frontmatter                                                  |
+| frontmatter `title`/`description`                 | repris, `description` terminée par un point ; `etapes: true` pour un TP en étapes          |
+| `[:material-…: texte](url)` externe               | `<Link href="url">texte</Link>` (icône supprimée)                                          |
+| `{:target="_blank"}`                              | supprimé (`Link` s'en charge)                                                              |
+| liste numérotée d'instructions                    | `<Steps>`                                                                                  |
+| `=== "Onglet"` (plusieurs onglets de contenu)     | `<Tabs>` / `<TabItem label="…" icon="…">`                                                  |
+| `=== "Onglet"` ne contenant que des blocs de code | `:::code-tabs` avec `label="…"` sur chaque bloc                                            |
+| onglet unique `=== ":material-console: Console"`  | bloc seul : ` ```python title="Console Python" frame="terminal" ` (`pycon` absent du site) |
+| sortie de la console Python (traceback, doctest)  | ` ```text title="Console Python" frame="terminal" `                                        |
+| commandes Linux (shell, terminal de CapyCode)     | ` ```bash title="Terminal" frame="terminal" `                                              |
+
+Le titre dit où l'élève tape : **Console Python** pour une interaction avec l'interpréteur
+Python (`>>>`), **Terminal** pour une commande Linux.
+| code d'un fichier | ` ```python title="fichier.py" icon="python" ` |
+| `` `#!python code` `` | `` `code{:python}` `` (suffixe **dans** les backticks) |
+| `++ctrl+s++`, `<kbd>…</kbd>` | `<Kbd windows="Ctrl+S" mac="Cmd+S" />` (`starlight-kbd/components`) |
+| `<figure markdown>` autour d'un tableau | tableau Markdown seul |
+| `<figure markdown>` + image | `<Image … class="mx-auto block" />` |
+| `<div class="grid cards">` | `<CardGrid>` / `<LinkCard>` de Starlight |
+| `<i class="icon …">`, `:fontawesome-…:` | supprimé |
+| `*texte*` | `_texte_` (Prettier) |
 
 Un bloc de code dans une étape de liste est indenté de 3 espaces sous le texte de l'étape.
 
