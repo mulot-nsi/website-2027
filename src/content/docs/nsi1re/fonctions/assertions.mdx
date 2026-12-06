@@ -28,6 +28,7 @@ L'ensemble de cette activité se fera sur **CapyCode**, un éditeur de code Pyth
 <Steps>
 
 1. Lancez <AppLink app="capycode" />
+
 2. Ouvrez le menu **Fichier** puis cliquez sur **Nouveau projet**
 3. Nommez-le **Chapitre 4 - Assertions**
 
@@ -35,9 +36,8 @@ L'ensemble de cette activité se fera sur **CapyCode**, un éditeur de code Pyth
 
 ## Activité guidée
 
-Soit la fonction `multiplication` ayant pour paramètres `x` et `y` deux entiers positifs ou nuls.
-Cette fonction renvoie le produit de `x` par `y` sans utilisation de l'opérateur `*` selon l'algorithme décrit dans la
-_docstring_.
+Soit la fonction `multiplication` ayant pour paramètres `x`, un nombre, et `y`, un entier positif ou nul.
+Cette fonction renvoie le produit de `x` par `y` sans utiliser l'opérateur `*`.
 
 ### Création du fichier
 
@@ -46,20 +46,15 @@ def multiplication(x, y):
     """
     Renvoie le produit de x par y.
 
-    x -- Entier positif ou nul
+    x -- Nombre
     y -- Entier positif ou nul
-
-    Algorithme :
-       total ← 0
-       Répéter y fois :
-          total ← total + x
-       renvoyer total
     """
 ```
 
 <Steps>
 
 1. Dans le terminal de CapyCode, créez le fichier **multiplication.py** avec la commande `touch multiplication.py`
+
 2. Ouvrez le fichier **multiplication.py** depuis l'**Explorateur** de CapyCode et copiez/collez-y le code Python de la fonction `multiplication`
 
 </Steps>
@@ -68,13 +63,21 @@ def multiplication(x, y):
 
 <Steps>
 
-1. Implémentez l'algorithme
+1. Implémentez l'algorithme suivant en Python :
+
+   ```text
+   total ← 0
+   Répéter y fois :
+      total ← total + x
+   renvoyer total
+   ```
+
 2. Cliquez sur le bouton **Exécuter** afin de lancer le programme et de rendre disponible la fonction `multiplication` dans la console Python
 3. Vérifiez que vous obtenez `4` pour l'appel de fonction `multiplication(2, 2){:python}`
 
 </Steps>
 
-### Implémentation avec assertions
+### Limites de l'algorithme
 
 Testez les appels de fonction ci-dessous depuis la console Python :
 
@@ -98,7 +101,7 @@ Vous devriez obtenir l'affichage console ci-dessous.
 Traceback (most recent call last):
   File "<basthon-input-7-d94f2c7ad385>", line 1, in <module>
     multiplication(2, 1.1)
-  File "/workspace/multiplication.py", line 15, in multiplication
+  File "/workspace/multiplication.py", line 9, in multiplication
     for _ in range(y):
              ^^^^^^^^
 TypeError: 'float' object cannot be interpreted as an integer
@@ -106,18 +109,21 @@ TypeError: 'float' object cannot be interpreted as an integer
 
 </Callout>
 
-Vous constaterez des résultats erronés, voire des erreurs, selon les arguments d'appel.
-En effet, l'algorithme est conçu pour ne fonctionner qu'avec des entiers positifs ou nuls.
-Il faudrait donc protéger la fonction `multiplication` de tout usage non conforme et ainsi éviter l'introduction
-d'anomalies au sein de programmes plus vastes.
+Les appels `multiplication(-2, 2){:python}` et `multiplication(1.1, 2){:python}` renvoient le bon résultat.
+L'algorithme fonctionne donc quelle que soit la valeur de `x`.
 
-Pour cela, vous allez utiliser des **assertions**.
+En revanche, `multiplication(2, -2){:python}` renvoie `0` au lieu de `-4` sans signaler la moindre erreur et `multiplication(2, 1.1){:python}` interrompt le programme.
+En effet, l'algorithme répète une addition `y` fois, ce qui n'a de sens que si `y` est un entier positif ou nul.
+
+### Implémentation avec assertions
+
+Il faut protéger la fonction `multiplication` de tout usage non conforme et ainsi éviter l'introduction
+d'anomalies au sein de programmes plus vastes. Pour cela, vous allez utiliser des **assertions**.
 Une assertion est une condition qui doit être vraie pour poursuivre l'exécution d'un programme.
+
 L'exécution de la fonction `multiplication` ne doit être possible que si les **préconditions** suivantes sont
 respectées :
 
-- `x` est un entier
-- `x` est supérieur ou égal à 0
 - `y` est un entier
 - `y` est supérieur ou égal à 0
 
@@ -125,8 +131,6 @@ En Python, l'instruction `assert` permet la définition d'une assertion.
 Voici l'équivalent en assertions Python des préconditions listées pour la fonction `multiplication` :
 
 ```python
-assert isinstance(x, int)  # valide si x est de type int
-assert x >= 0              # valide si x est positif ou nul
 assert isinstance(y, int)  # valide si y est de type int
 assert y >= 0              # valide si y est positif ou nul
 ```
@@ -135,13 +139,11 @@ Vous allez ajouter les assertions à la fonction `multiplication`.
 Celles-ci doivent être les premières instructions de la fonction et sont à placer juste après la _docstring_.
 Une fois les assertions en place, toute précondition non respectée déclenchera une `AssertionError`.
 
-```python title="multiplication.py" icon="python"
+```python title="multiplication.py" icon="python" ins={5-6}
 def multiplication(x, y):
     """
     --- Docstring ---
     """
-    assert isinstance(x, int)
-    assert x >= 0
     assert isinstance(y, int)
     assert y >= 0
 
@@ -150,7 +152,8 @@ def multiplication(x, y):
 
 <Steps>
 
-1. Implémentez les assertions
+1. Ajoutez les assertions
+
 2. Enregistrez vos modifications
 3. Cliquez sur le bouton **Exécuter** afin que la fonction `multiplication` soit à jour dans la console Python
 4. Testez de nouveau les appels suivants dans la console Python :
@@ -164,35 +167,23 @@ def multiplication(x, y):
 <Callout type="result" title="Résultat attendu" collapsible>
 
 Vous devriez obtenir l'affichage console ci-dessous. Les lignes importantes sont surlignées.
+Les deux appels qui respectent les préconditions renvoient toujours leur résultat.
 
 ```text title="Console Python" frame="terminal" {1,6}
 >>> multiplication(2, -2)
 Traceback (most recent call last):
   File "<basthon-input-3-b0031c430b60>", line 1, in <module>
     multiplication(2, -2)
-  File "/workspace/multiplication.py", line 17, in multiplication
+  File "/workspace/multiplication.py", line 9, in multiplication
     assert y >= 0
 AssertionError
 ```
 
-```text title="Console Python" frame="terminal" {1,6}
+```text title="Console Python" frame="terminal"
 >>> multiplication(-2, 2)
-Traceback (most recent call last):
-  File "<basthon-input-4-11ad2f1445e5>", line 1, in <module>
-    multiplication(-2, 2)
-  File "/workspace/multiplication.py", line 15, in multiplication
-    assert x >= 0
-AssertionError
-```
-
-```text title="Console Python" frame="terminal" {1,6}
+-4
 >>> multiplication(1.1, 2)
-Traceback (most recent call last):
-  File "<basthon-input-5-111ba80a60b9>", line 1, in <module>
-    multiplication(1.1, 2)
-  File "/workspace/multiplication.py", line 14, in multiplication
-    assert isinstance(x, int)
-AssertionError
+2.2
 ```
 
 ```text title="Console Python" frame="terminal" {1,6}
@@ -200,7 +191,7 @@ AssertionError
 Traceback (most recent call last):
   File "<basthon-input-6-f2cb019ac850>", line 1, in <module>
     multiplication(2, 1.1)
-  File "/workspace/multiplication.py", line 16, in multiplication
+  File "/workspace/multiplication.py", line 8, in multiplication
     assert isinstance(y, int)
 AssertionError
 ```
@@ -214,27 +205,44 @@ Pour cela, vous devrez implémenter une nouvelle fonction, en écrire la documen
 
 <Callout type="question" title="Consigne" icon="clipboard-list">
 
-Écrire la fonction `puissance` ayant pour paramètres `n` et `p` deux entiers positifs ou nuls.
-Cette fonction renvoie la valeur de `n` élevé à la puissance `p` sans utiliser l'opérateur `**`, uniquement avec l'opérateur `*` et une boucle.
+On suppose que l'opérateur de division entière `//` n'existe pas.
+Écrire la fonction `division_entiere` ayant pour paramètres `a` et `b` deux entiers.
+Cette fonction renvoie le quotient de la division euclidienne de `a` par `b` en utilisant uniquement des soustractions et une boucle.
 Voici un exemple d'appel de la fonction depuis la console Python :
 
 ```text title="Console Python" frame="terminal"
->>> puissance(2, 3)
-8
->>> puissance(2, 0)
-1
+>>> division_entiere(7, 2)
+3
+>>> division_entiere(2, 5)
+0
 ```
 
 <Steps>
 
-1. Dans CapyCode, créez un nouveau fichier nommé **puissance.py** en utilisant la commande `touch` dans le terminal (à ne pas confondre avec la console Python)
-2. Définissez la fonction `puissance`
+1. Dans CapyCode, créez un nouveau fichier nommé **division_entiere.py** en utilisant la commande `touch` dans le terminal (à ne pas confondre avec la console Python)
+
+2. Définissez la fonction `division_entiere`
 3. Écrivez la documentation _docstring_ (description de la fonction et des paramètres)
-4. Écrivez l'algorithme dans la _docstring_
-5. Écrivez des tests pertinents au format _doctest_
-6. Ajoutez le code d'exécution du jeu de tests
-7. Implémentez la fonction sans oublier les assertions
-8. Vérifiez que les tests et les assertions fonctionnent
+4. Sur une feuille de brouillon, écrivez l'algorithme de la fonction en pseudo-code
+
+   <Callout type="result" title="Correction de l'algorithme" collapsible>
+
+   ```text
+   reste ← a
+   quotient ← 0
+   Tant que reste ≥ b :
+      reste ← reste - b
+      quotient ← quotient + 1
+   renvoyer quotient
+   ```
+
+   </Callout>
+
+5. Déterminez les valeurs de `a` et de `b` pour lesquelles l'algorithme se termine et renvoie le bon résultat, puis complétez la description des paramètres
+6. Écrivez des tests pertinents au format _doctest_
+7. Ajoutez le code d'exécution du jeu de tests
+8. Une fois l'algorithme au point, implémentez-le en Python en commençant par les assertions
+9. Vérifiez que les tests et les assertions fonctionnent
 
 </Steps>
 
