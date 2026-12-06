@@ -1,0 +1,240 @@
+---
+title: Protection des fonctions
+description: Protection des fonctions avec les assertions.
+etapes: true
+sidebar:
+  order: 3
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import AppLink from "@components/AppLink.astro";
+import Callout from "@components/Callout.astro";
+
+## Introduction
+
+Vous allez implémenter une fonction dont l'algorithme n'est correct que dans certaines conditions.
+Pour empêcher toute mauvaise utilisation de cette fonction, vous allez devoir la protéger.
+
+<Callout type="objectives">
+
+Savoir utiliser des assertions afin de protéger l'utilisation d'une fonction.
+
+</Callout>
+
+## Préparation
+
+L'ensemble de cette activité se fera sur **CapyCode**, un éditeur de code Python qui fonctionne directement dans le navigateur, sans aucune installation.
+
+<Steps>
+
+1. Lancez <AppLink app="capycode" />
+2. Ouvrez le menu **Fichier** puis cliquez sur **Nouveau projet**
+3. Nommez-le **Chapitre 4 - Assertions**
+
+</Steps>
+
+## Mise en pratique
+
+Vous allez implémenter une fonction dont l'algorithme n'est correct que dans certaines conditions.
+Pour empêcher toute mauvaise utilisation de cette fonction, vous allez devoir la protéger.
+
+### Implémentation initiale
+
+Soit la fonction `multiplication` ayant pour paramètres `x` et `y` deux entiers positifs ou nuls.
+Cette fonction renvoie le produit de `x` par `y` sans utilisation de l'opérateur `*` selon l'algorithme décrit dans la
+_docstring_
+
+```python title="multiplication.py" icon="python"
+def multiplication(x, y):
+    """
+    Renvoie la produit de x par y.
+
+    x -- Entier positif non nul
+    y -- Entier positif non nul
+
+    Algorithme :
+       total ← 0
+       Répéter y fois :
+          total ← total + x
+       renvoyer total
+    """
+```
+
+<Steps>
+
+1. Dans le terminal de CapyCode, créez le fichier **multiplication.py** avec la commande `touch multiplication.py`
+2. Ouvrez le fichier **multiplication.py** depuis l'**Explorateur** de CapyCode et copiez/collez-y le code Python de la fonction `multiplication`
+3. Implémentez l'algorithme
+4. Cliquez sur le bouton **Exécuter** afin de lancer le programme et de rendre disponible la fonction `multiplication` dans la console Python
+5. Vérifiez que vous obtenez `4` pour l'appel de fonction `multiplication(2, 2){:python}`
+
+</Steps>
+
+### Implémentation avec assertions
+
+Testez les appels de fonction ci-dessous depuis la console Python :
+
+- `multiplication(2, -2){:python}`
+- `multiplication(-2, 2){:python}`
+- `multiplication(1.1, 2){:python}`
+- `multiplication(2, 1.1){:python}`
+
+<Callout type="result" title="Résultat attendu" collapsible>
+
+Vous devriez obtenir l'affichage console ci-dessous.
+
+```text title="Prompt Python" frame="terminal"
+>>> multiplication(2, -2)
+0
+>>> multiplication(-2, 2)
+-4
+>>> multiplication(1.1, 2)
+2.2
+>>> multiplication(2, 1.1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "multiplication.py", line 15, in multiplication
+    for _ in range(y):
+TypeError: 'float' object cannot be interpreted as an integer
+```
+
+</Callout>
+
+Vous constaterez des résultats erronés, voire des erreurs, selon les arguments d'appel.
+En effet, l'algorithme est conçu pour ne fonctionner qu'avec des entiers positifs ou nuls.
+Il faudrait donc protéger la fonction `multiplication` de tout usage non conforme et ainsi éviter l'introduction
+d'anomalies au sein de programmes plus vastes.
+
+Pour cela, vous allez utiliser des **assertions**.
+Une assertion est une condition qui doit être vraie pour poursuivre l'exécution d'un programme.
+L'exécution de la fonction `multiplication` ne doit être possible que si les **préconditions** suivantes sont
+respectées :
+
+- `x` est un entier
+- `x` est supérieur ou égal à 0
+- `y` est un entier
+- `y` est supérieur ou égal à 0
+
+En Python, l'instruction `assert` permet la définition d'une assertion.
+Voici l'équivalent en assertions Python des préconditions listées pour la fonction `multiplication` :
+
+```python
+assert isinstance(x, int)  # valide si x est de type int
+assert x >= 0              # valide si x est positif ou nul
+assert isinstance(y, int)  # valide si y est de type int
+assert y >= 0              # valide si y est positif ou nul
+```
+
+Vous allez ajouter les assertions à la fonction `multiplication`.
+Celles-ci doivent être les premières instructions de la fonction et sont à placer juste après la _docstring_.
+Une fois les assertions en place, toute précondition non respectée déclenchera une `AssertionError`.
+
+```python title="multiplication.py" icon="python"
+def multiplication(x, y):
+    """
+    --- Docstring ---
+    """
+    assert isinstance(x, int)
+    assert x >= 0
+    assert isinstance(y, int)
+    assert y >= 0
+
+    # --- Code ---
+```
+
+<Steps>
+
+1. Implémenter les assertions
+2. Enregistrez vos modifications
+3. Cliquez sur le bouton **Exécuter** afin que la fonction `multiplication` soit à jour dans la console Python
+4. Testez de nouveau les appels suivant dans la console Python :
+   - `multiplication(2, -2){:python}`
+   - `multiplication(-2, 2){:python}`
+   - `multiplication(1.1, 2){:python}`
+   - `multiplication(2, 1.1){:python}`
+
+</Steps>
+
+<Callout type="result" title="Résultat attendu" collapsible>
+
+Vous devriez obtenir l'affichage console ci-dessous. Les lignes importantes sont surlignées.
+
+```text title="Prompt Python" frame="terminal" {1,5}
+>>> multiplication(2, -2)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "multiplication.py", line 17, in multiplication
+    assert y >= 0
+AssertionError
+```
+
+```text title="Prompt Python" frame="terminal" {1,5}
+>>> multiplication(-2, 2)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "multiplication.py", line 15, in multiplication
+    assert x >= 0
+AssertionError
+```
+
+```text title="Prompt Python" frame="terminal" {1,5}
+>>> multiplication(1.1, 2)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "multiplication.py", line 14, in multiplication
+    assert isinstance(x, int)
+AssertionError
+```
+
+```text title="Prompt Python" frame="terminal" {1,5}
+>>> multiplication(2, 1.1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "multiplication.py", line 16, in multiplication
+    assert isinstance(y, int)
+AssertionError
+```
+
+</Callout>
+
+## Application
+
+Vous allez maintenant appliquer les concepts introduits dans le cadre des exercices précédents.
+Pour cela, vous devrez implémenter une nouvelle fonction, en écrire la documentation, les tests et les préconditions.
+
+Selon le même principe que l'exercice 3, écrire la fonction `puissance` ayant pour paramètres `x` et `y` deux entiers
+positifs ou nuls.
+Cette fonction renvoie la valeur de `x` élevé à la puissance `y`. Utiliser uniquement l'opérateur `*` et une boucle.
+
+- Enregistrer le code dans un fichier fichier `puissance.py`
+- Écrire la documentation docstring (description de la fonction et des paramètres)
+- Écrire l'algorithme dans la doctring
+- Écrire les tests que vous jugerez pertinents au format doctest
+- Écrire les assertions
+
+<Callout type="question" title="Consigne" icon="clipboard-list">
+
+Écrire la fonction `puissance` ayant pour paramètres `n` et `p` deux entiers positifs ou nuls.
+Cette fonction renvoie la valeur de `n` élevé à la puissance `p` sans utiliser l'opérateur `**`.
+
+```text title="Prompt Python" frame="terminal"
+>>> puissante(2, 3)
+8
+>>> puissante(2, 0)
+1
+```
+
+<Steps>
+
+1. Définir la fonction `puissance`
+2. Écrire la documentation _docstring_
+3. Écrire l'algorithme dans la _docstring_
+4. Écrire des tests pertinents au format _doctest_
+5. Ajouter le code d'exécution du jeu de tests
+6. Implémenter la fonction sans oublier les assertions
+7. Enregistrer le programme dans le fichier **puissance.py**
+8. Vérifiez que les tests et les assertions fonctionnent
+
+</Steps>
+
+</Callout>
