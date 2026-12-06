@@ -33,24 +33,21 @@ L'ensemble de cette activité se fera sur **CapyCode**, un éditeur de code Pyth
 
 </Steps>
 
-## Mise en pratique
-
-Vous allez implémenter une fonction dont l'algorithme n'est correct que dans certaines conditions.
-Pour empêcher toute mauvaise utilisation de cette fonction, vous allez devoir la protéger.
-
-### Implémentation initiale
+## Activité guidée
 
 Soit la fonction `multiplication` ayant pour paramètres `x` et `y` deux entiers positifs ou nuls.
 Cette fonction renvoie le produit de `x` par `y` sans utilisation de l'opérateur `*` selon l'algorithme décrit dans la
-_docstring_
+_docstring_.
+
+### Création du fichier
 
 ```python title="multiplication.py" icon="python"
 def multiplication(x, y):
     """
-    Renvoie la produit de x par y.
+    Renvoie le produit de x par y.
 
-    x -- Entier positif non nul
-    y -- Entier positif non nul
+    x -- Entier positif ou nul
+    y -- Entier positif ou nul
 
     Algorithme :
        total ← 0
@@ -64,9 +61,16 @@ def multiplication(x, y):
 
 1. Dans le terminal de CapyCode, créez le fichier **multiplication.py** avec la commande `touch multiplication.py`
 2. Ouvrez le fichier **multiplication.py** depuis l'**Explorateur** de CapyCode et copiez/collez-y le code Python de la fonction `multiplication`
-3. Implémentez l'algorithme
-4. Cliquez sur le bouton **Exécuter** afin de lancer le programme et de rendre disponible la fonction `multiplication` dans la console Python
-5. Vérifiez que vous obtenez `4` pour l'appel de fonction `multiplication(2, 2){:python}`
+
+</Steps>
+
+### Implémentation initiale
+
+<Steps>
+
+1. Implémentez l'algorithme
+2. Cliquez sur le bouton **Exécuter** afin de lancer le programme et de rendre disponible la fonction `multiplication` dans la console Python
+3. Vérifiez que vous obtenez `4` pour l'appel de fonction `multiplication(2, 2){:python}`
 
 </Steps>
 
@@ -83,7 +87,7 @@ Testez les appels de fonction ci-dessous depuis la console Python :
 
 Vous devriez obtenir l'affichage console ci-dessous.
 
-```text title="Prompt Python" frame="terminal"
+```text title="Console Python" frame="terminal"
 >>> multiplication(2, -2)
 0
 >>> multiplication(-2, 2)
@@ -92,9 +96,11 @@ Vous devriez obtenir l'affichage console ci-dessous.
 2.2
 >>> multiplication(2, 1.1)
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "multiplication.py", line 15, in multiplication
+  File "<basthon-input-7-d94f2c7ad385>", line 1, in <module>
+    multiplication(2, 1.1)
+  File "/workspace/multiplication.py", line 15, in multiplication
     for _ in range(y):
+             ^^^^^^^^
 TypeError: 'float' object cannot be interpreted as an integer
 ```
 
@@ -144,10 +150,10 @@ def multiplication(x, y):
 
 <Steps>
 
-1. Implémenter les assertions
+1. Implémentez les assertions
 2. Enregistrez vos modifications
 3. Cliquez sur le bouton **Exécuter** afin que la fonction `multiplication` soit à jour dans la console Python
-4. Testez de nouveau les appels suivant dans la console Python :
+4. Testez de nouveau les appels suivants dans la console Python :
    - `multiplication(2, -2){:python}`
    - `multiplication(-2, 2){:python}`
    - `multiplication(1.1, 2){:python}`
@@ -159,80 +165,75 @@ def multiplication(x, y):
 
 Vous devriez obtenir l'affichage console ci-dessous. Les lignes importantes sont surlignées.
 
-```text title="Prompt Python" frame="terminal" {1,5}
+```text title="Console Python" frame="terminal" {1,6}
 >>> multiplication(2, -2)
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "multiplication.py", line 17, in multiplication
+  File "<basthon-input-3-b0031c430b60>", line 1, in <module>
+    multiplication(2, -2)
+  File "/workspace/multiplication.py", line 17, in multiplication
     assert y >= 0
 AssertionError
 ```
 
-```text title="Prompt Python" frame="terminal" {1,5}
+```text title="Console Python" frame="terminal" {1,6}
 >>> multiplication(-2, 2)
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "multiplication.py", line 15, in multiplication
+  File "<basthon-input-4-11ad2f1445e5>", line 1, in <module>
+    multiplication(-2, 2)
+  File "/workspace/multiplication.py", line 15, in multiplication
     assert x >= 0
 AssertionError
 ```
 
-```text title="Prompt Python" frame="terminal" {1,5}
+```text title="Console Python" frame="terminal" {1,6}
 >>> multiplication(1.1, 2)
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "multiplication.py", line 14, in multiplication
+  File "<basthon-input-5-111ba80a60b9>", line 1, in <module>
+    multiplication(1.1, 2)
+  File "/workspace/multiplication.py", line 14, in multiplication
     assert isinstance(x, int)
 AssertionError
 ```
 
-```text title="Prompt Python" frame="terminal" {1,5}
+```text title="Console Python" frame="terminal" {1,6}
 >>> multiplication(2, 1.1)
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "multiplication.py", line 16, in multiplication
+  File "<basthon-input-6-f2cb019ac850>", line 1, in <module>
+    multiplication(2, 1.1)
+  File "/workspace/multiplication.py", line 16, in multiplication
     assert isinstance(y, int)
 AssertionError
 ```
 
 </Callout>
 
-## Application
+## Mise en application
 
-Vous allez maintenant appliquer les concepts introduits dans le cadre des exercices précédents.
+Vous allez maintenant appliquer les concepts découverts dans le cadre de l'activité guidée.
 Pour cela, vous devrez implémenter une nouvelle fonction, en écrire la documentation, les tests et les préconditions.
-
-Selon le même principe que l'exercice 3, écrire la fonction `puissance` ayant pour paramètres `x` et `y` deux entiers
-positifs ou nuls.
-Cette fonction renvoie la valeur de `x` élevé à la puissance `y`. Utiliser uniquement l'opérateur `*` et une boucle.
-
-- Enregistrer le code dans un fichier fichier `puissance.py`
-- Écrire la documentation docstring (description de la fonction et des paramètres)
-- Écrire l'algorithme dans la doctring
-- Écrire les tests que vous jugerez pertinents au format doctest
-- Écrire les assertions
 
 <Callout type="question" title="Consigne" icon="clipboard-list">
 
 Écrire la fonction `puissance` ayant pour paramètres `n` et `p` deux entiers positifs ou nuls.
-Cette fonction renvoie la valeur de `n` élevé à la puissance `p` sans utiliser l'opérateur `**`.
+Cette fonction renvoie la valeur de `n` élevé à la puissance `p` sans utiliser l'opérateur `**`, uniquement avec l'opérateur `*` et une boucle.
+Voici un exemple d'appel de la fonction depuis la console Python :
 
-```text title="Prompt Python" frame="terminal"
->>> puissante(2, 3)
+```text title="Console Python" frame="terminal"
+>>> puissance(2, 3)
 8
->>> puissante(2, 0)
+>>> puissance(2, 0)
 1
 ```
 
 <Steps>
 
-1. Définir la fonction `puissance`
-2. Écrire la documentation _docstring_
-3. Écrire l'algorithme dans la _docstring_
-4. Écrire des tests pertinents au format _doctest_
-5. Ajouter le code d'exécution du jeu de tests
-6. Implémenter la fonction sans oublier les assertions
-7. Enregistrer le programme dans le fichier **puissance.py**
+1. Dans CapyCode, créez un nouveau fichier nommé **puissance.py** en utilisant la commande `touch` dans le terminal (à ne pas confondre avec la console Python)
+2. Définissez la fonction `puissance`
+3. Écrivez la documentation _docstring_ (description de la fonction et des paramètres)
+4. Écrivez l'algorithme dans la _docstring_
+5. Écrivez des tests pertinents au format _doctest_
+6. Ajoutez le code d'exécution du jeu de tests
+7. Implémentez la fonction sans oublier les assertions
 8. Vérifiez que les tests et les assertions fonctionnent
 
 </Steps>
