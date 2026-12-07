@@ -1,0 +1,105 @@
+{
+  "redirects": [
+    {
+      "source": "/snt/01-internet",
+      "destination": "/snt/internet/",
+      "permanent": true
+    },
+    {
+      "source": "/snt/01-internet/tp2-simulation-reseau",
+      "destination": "/snt/internet/simulation-reseau/",
+      "permanent": true
+    },
+    {
+      "source": "/snt/01-internet/tp3-serveur-dns",
+      "destination": "/snt/internet/dns/",
+      "permanent": true
+    },
+    {
+      "source": "/snt/02-web/langage-html/:page*",
+      "destination": "/snt/web/langage-html/",
+      "permanent": true
+    },
+    {
+      "source": "/snt/02-web/langage-css/:page*",
+      "destination": "/snt/web/langage-css/",
+      "permanent": true
+    },
+    {
+      "source": "/snt/02-web/projet-minisite-web/:page*",
+      "destination": "/snt/web/projet-minisite/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/02-ordinateurs/tp1-cli",
+      "destination": "/nsi1re/ordinateurs/interpreteur-commandes/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/03-bases-programmation/tp1-python-mode-interactif",
+      "destination": "/nsi1re/programmation/mode-interactif/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/03-bases-programmation/tp2-python-mode-script",
+      "destination": "/nsi1re/programmation/mode-script/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/03-bases-programmation/tp3-turtle",
+      "destination": "/nsi1re/programmation/turtle/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/04-fonctions/tp1-decompostion-en-sous-problemes",
+      "destination": "/nsi1re/fonctions/decomposition/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/04-fonctions/programmation-defensive",
+      "destination": "/nsi1re/fonctions/doctest/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/04-fonctions/programmation-defensive/activite1",
+      "destination": "/nsi1re/fonctions/doctest/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/04-fonctions/programmation-defensive/activite2",
+      "destination": "/nsi1re/fonctions/assertions/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/projets/prj-paysage",
+      "destination": "/nsi1re/projets/paysage/",
+      "permanent": true
+    },
+    {
+      "source": "/nsi1re/projets/prj-presentez-vous",
+      "destination": "/nsi1re/projets/presentez-vous/",
+      "permanent": true
+    },
+
+    {
+      "source": "/snt/:dir(0[1-6]-[^/]+)/:path*",
+      "destination": "https://2024.mulot.prof/snt/:dir/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/snt/tutoriels/:path*",
+      "destination": "https://2024.mulot.prof/snt/tutoriels/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/nsi1re/:dir(\\d{2}-[^/]+)/:path*",
+      "destination": "https://2024.mulot.prof/nsi1re/:dir/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/nsi1re/projets/:page(prj-[^/]+)/:path*",
+      "destination": "https://2024.mulot.prof/nsi1re/projets/:page/:path*",
+      "permanent": false
+    }
+  ]
+}
