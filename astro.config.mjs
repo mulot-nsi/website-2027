@@ -14,7 +14,7 @@ import { sidebarTopics } from "./src/config/sidebar/index.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://2027.mulot.prof",
+  site: "https://www.mulot.prof",
   integrations: [
     starlight({
       title: "Mulot.prof",
