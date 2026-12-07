@@ -113,8 +113,16 @@ Du code Python dans une phrase prend le suffixe de langage dans les accents grav
 
 - Vouvoiement, phrases courtes, une idée par phrase.
 - Typographie française : guillemets « », espace insécable avant `:` `;` `?` `!`.
-- Pas de deux-points entre deux idées. Le deux-points annonce une liste, un bloc de code ou
-  un exemple.
+- Pas de deux-points dans le contenu. En particulier, aucune phrase de la forme « concept :
+  détail » (« Créez un projet : ouvrez le menu **Fichier** »). La seule exception est le
+  deux-points qui annonce un exercice ou un exemple (bloc de code, appel dans la console).
+  - Deux idées liées forment une seule phrase (« Ouvrez le menu **Fichier** puis cliquez sur
+    **Nouveau projet** ») ou deux phrases.
+  - Des exemples courts se placent entre parenthèses (« ses éléments (murs, toit, porte…) »).
+  - Une liste est introduite par une phrase terminée par un point, et chaque élément commence
+    par une majuscule.
+  - La règle vaut aussi pour les textes alternatifs des images et les commentaires du code
+    donné aux élèves.
 - En gras : les éléments d'interface à cliquer (**Fichier**, **Exécuter**) et les noms de
   fichiers (**multiplication.py**). En code : les identifiants, les commandes, les valeurs.
 - En italique : les termes étrangers (_docstring_, _doctest_).
