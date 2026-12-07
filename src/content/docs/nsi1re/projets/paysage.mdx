@@ -16,7 +16,7 @@ import Checklist from "@components/Checklist.astro";
 
 ## Introduction
 
-Dans ce projet, vous allez programmer la génération d'un **paysage urbain aléatoire** avec le module `turtle` : à chaque exécution du programme, un paysage différent est dessiné.
+Dans ce projet, vous allez programmer la génération d'un **paysage urbain aléatoire** avec le module `turtle`. À chaque exécution du programme, un paysage différent est dessiné.
 
 <Image
   src={import("@/assets/images/nsi1re_projet_paysage.png")}
@@ -28,7 +28,7 @@ Dans ce projet, vous allez programmer la génération d'un **paysage urbain alé
 Le paysage est construit à partir d'un **unique élément paramétrable**, une habitation.
 Une seule fonction de tracé, appelée plusieurs fois avec des arguments différents, suffit ainsi à obtenir des habitations variées.
 
-Ce projet prolonge le TP [Décomposition d'un problème](/nsi1re/fonctions/decomposition/) : vous repartirez du code que vous y avez écrit.
+Ce projet prolonge le TP [Décomposition d'un problème](/nsi1re/fonctions/decomposition/), dont vous reprendrez le code.
 Il se réalise seul ou en binôme, au choix.
 
 <Callout type="objectives">
@@ -54,31 +54,31 @@ Il se réalise seul ou en binôme, au choix.
 ### L'habitation paramétrable
 
 L'élément à dessiner est une **habitation**.
-D'un appel à l'autre, elle doit pouvoir varier, par exemple selon :
+D'un appel à l'autre, elle doit pouvoir varier, par exemple selon les critères suivants.
 
-- le nombre d'étages ;
-- la forme ou la taille du toit ;
-- le nombre de fenêtres par étage ;
-- la présence de balcons ou de jardinières à certaines fenêtres ;
-- la présence d'une parabole ou d'une cheminée ;
-- la couleur de la façade ;
-- la couleur du toit.
+- Le nombre d'étages
+- La forme ou la taille du toit
+- Le nombre de fenêtres par étage
+- La présence de balcons ou de jardinières à certaines fenêtres
+- La présence d'une parabole ou d'une cheminée
+- La couleur de la façade
+- La couleur du toit
 
 Chaque variation correspond à un **paramètre** de la fonction de tracé.
-On distingue deux familles de paramètres :
+On distingue deux familles de paramètres.
 
-- les **paramètres de tracé**, qui modifient la forme de l'habitation : nombre d'étages, forme du toit, nombre de fenêtres… ;
-- les **paramètres de couleur**, qui modifient ses couleurs : façade, toit, porte…
+- Les **paramètres de tracé** modifient la forme de l'habitation (nombre d'étages, forme du toit, nombre de fenêtres…).
+- Les **paramètres de couleur** modifient ses couleurs (façade, toit, porte…).
 
 Les paramètres de position `x` et `y` ne comptent dans aucune des deux familles.
 
 ### Nombre de paramètres
 
 Le nombre de paramètres de la fonction de tracé est un critère d'évaluation.
-L'habitation attendue possède **six paramètres** en plus de `x` et `y` : quatre paramètres de tracé et deux paramètres de couleur.
+L'habitation attendue possède **six paramètres** en plus de `x` et `y`, soit quatre paramètres de tracé et deux paramètres de couleur.
 
 Vous pouvez en implémenter moins, mais la note maximale est alors ajustée en conséquence.
-Voici les configurations possibles, de la plus complète à la plus simple :
+Voici les configurations possibles, de la plus complète à la plus simple.
 
 1. Quatre paramètres de tracé et deux paramètres de couleur _(note maximale)_
 2. Quatre paramètres de tracé
@@ -87,7 +87,7 @@ Voici les configurations possibles, de la plus complète à la plus simple :
 
 <Callout type="example" title="Exemple - Une maison à deux paramètres de tracé">
 
-Dans cet exemple, le tracé d'une maison est ajustable selon deux paramètres de tracé : le nombre d'étages et le nombre de fenêtres par étage.
+Dans cet exemple, le tracé d'une maison est ajustable selon deux paramètres de tracé, le nombre d'étages et le nombre de fenêtres par étage.
 Sans paramètre de couleur, c'est la configuration la plus simple.
 
 ```python title="paysage.py (extrait)" icon="python"
@@ -118,7 +118,7 @@ def dessiner_paysage():
 
 <Image
   src={import("@/assets/images/nsi1re_projet_paysage_exemple.png")}
-  alt="Rendu de la fonction dessiner_paysage() : cinq maisons alignées, de un à quatre étages, avec deux ou trois fenêtres par étage, une porte marron et un toit rouge"
+  alt="Cinq maisons alignées dessinées par la fonction dessiner_paysage(), de un à quatre étages, avec deux ou trois fenêtres par étage, une porte marron et un toit rouge"
   width={600}
   class="mx-auto block"
 />
@@ -133,18 +133,18 @@ def dessiner_paysage():
 
 </Checklist>
 
-## Conception sur papier
+## Conception
 
-Ne vous précipitez pas sur l'ordinateur : une habitation bien conçue sur papier se programme vite, alors qu'un tracé improvisé dans l'éditeur se corrige longtemps.
+Ne vous précipitez pas sur l'ordinateur. Une habitation bien conçue sur papier se programme vite, alors qu'un tracé improvisé dans l'éditeur se corrige longtemps.
 
 <Steps>
 
-1. Choisissez l'allure de votre habitation (maison, immeuble, chalet…) et la liste de ses éléments : murs, toit, porte, fenêtres, balcons…
+1. Choisissez l'allure de votre habitation (maison, immeuble, château…) et la liste de ses éléments (murs, toit, porte, fenêtres, balcons…)
 
 2. Choisissez vos paramètres de tracé et vos paramètres de couleur, puis donnez un nom explicite à chacun
 3. Écrivez la signature de votre fonction de tracé et sa _docstring_, en décrivant le rôle de chaque paramètre
 4. Dessinez votre habitation sur papier quadrillé et notez les coordonnées de chaque point en fonction de `x`, `y` et des paramètres de tracé
-5. Décomposez le tracé en sous-problèmes, comme dans le TP : une fonction par élément (mur, toit, fenêtre…)
+5. Décomposez le tracé en sous-problèmes, comme dans le TP [Décomposition d'un problème](/nsi1re/fonctions/decomposition/), avec une fonction par élément (mur, toit, fenêtre…)
 6. Pour chaque fonction, écrivez sur papier l'algorithme de tracé
 
 </Steps>
@@ -170,42 +170,66 @@ C'est ce qui permet de dessiner la même habitation à n'importe quelle position
 
 ### Espace de travail
 
-Le projet se réalise sur CapyCode, en repartant des fichiers du TP Décomposition : **paysage.py** contient déjà vos fonctions de tracé et **main.py** lance le dessin du paysage.
+Le projet se réalise sur CapyCode, en repartant des fichiers du TP Décomposition d'un problème. Le fichier **paysage.py** contient déjà vos fonctions de tracé et **main.py** lance le dessin du paysage.
 
 <Steps>
 
 1. Connectez-vous à <AppLink app="capycode" />
 
-2. Vérifiez que les fichiers **paysage.py** et **main.py** du TP sont présents dans l'**Explorateur**
-3. En cas de besoin, téléchargez à nouveau le fichier <a href="/files/nsi1re/NSI1RE04_TP1.zip" download="NSI1RE04_TP1.zip">NSI1RE04_TP1.zip</a> puis importez-le avec le menu **Fichier** et **Importer (ZIP)**
+2. Partez de votre travail réalisé dans le cadre du TP [Décomposition d'un problème](/nsi1re/fonctions/decomposition/). À défaut, téléchargez le code de départ du projet <a href="/files/nsi1re/prj_paysage_depart.zip" download="prj_paysage_depart.zip">prj_paysage_depart.zip</a> puis importez-le avec le menu **Fichier** et **Importer (ZIP)**
+3. Si vous repartez de votre TP, remplacez le contenu de votre fichier **main.py** par celui du fichier **main.py** du code de départ, donné ci-dessous
 
 </Steps>
 
 ### Organisation en modules
 
-Le code Python doit être réparti dans **deux modules au minimum** :
+Le code Python doit être réparti dans **deux modules au minimum**.
 
-- un ou plusieurs modules, par exemple **paysage.py**, contenant la définition de vos fonctions de tracé et, dans le bloc `if __name__ == "__main__":`, le code de test de ces fonctions ;
-- le module **main.py**, contenant la configuration de `turtle` et l'appel de la fonction qui dessine le paysage.
+- Un ou plusieurs modules, par exemple **paysage.py**, contiennent la définition de vos fonctions de tracé et, dans le bloc `if __name__ == "__main__":`, le code de test de ces fonctions.
+- Le module **main.py** contient la configuration de `turtle` et l'appel de la fonction qui dessine le paysage.
 
-Le fichier **main.py** reste donc très court :
+Le fichier **main.py** fourni dans le code de départ se limite à la configuration de `turtle` et à l'appel de la fonction de dessin :
 
-```python title="main.py" icon="python"
+```python title="main.py" icon="python" hidden={5-24}
 import turtle
+
 import paysage
 
-# Configuration de turtle
-turtle.hideturtle()  # Masque la tortue
-turtle.speed(0)      # Tracé le plus rapide possible
 
-# Tracé du paysage
-paysage.dessiner_paysage()
+def dessiner_avec_animation():
+    """
+    Dessine le paysage en montrant le déplacement de la tortue.
+    Utiliser cette fonction pour observer le tracé et repérer les erreurs.
+    """
+    turtle.speed(0)  # Accélère l'animation
+    paysage.dessiner_paysage()
 
-# Boucle des événements : la fenêtre reste ouverte
+
+def dessiner_sans_animation():
+    """
+    Dessine le paysage sans animation.
+    Le tracé apparaît d'un seul coup.
+    """
+    turtle.hideturtle()  # Masque la tortue
+    turtle.tracer(0)  # Désactive l'animation
+    paysage.dessiner_paysage()
+    turtle.update()  # Rafraîchit l'écran avec le tracé du paysage
+
+
+# Tracé du paysage.
+dessiner_sans_animation()
+
+# Boucle des événements.
 turtle.mainloop()
 ```
 
-### Tirer au sort
+<Callout type="tip">
+
+Pendant le développement, pour observer le tracé pas à pas, remplacez l'appel `dessiner_sans_animation(){:python}` par `dessiner_avec_animation(){:python}`.
+
+</Callout>
+
+### Gestion de l'aléatoire
 
 Pour que le paysage change à chaque exécution, la fonction `dessiner_paysage()` tire au sort les arguments de chaque habitation grâce au module `random` :
 
@@ -225,7 +249,14 @@ Les positions `x` des habitations, par exemple, peuvent être choisies de façon
 
 </Callout>
 
-### Colorier
+<Callout type="caution">
+
+Le tirage au sort se fait uniquement dans la fonction `dessiner_paysage()`, qui transmet les valeurs tirées en arguments à la fonction de tracé de l'habitation.
+La fonction de tracé de l'habitation ne tire rien au sort. Appelée avec les mêmes arguments, elle dessine toujours la même habitation.
+
+</Callout>
+
+### Gestion de la couleur
 
 Le module `turtle` remplit une forme fermée dont le tracé est encadré par les appels `begin_fill()` et `end_fill()`.
 La couleur de remplissage se choisit avant le tracé avec `fillcolor()` :
@@ -234,7 +265,7 @@ La couleur de remplissage se choisit avant le tracé avec `fillcolor()` :
 turtle.fillcolor("red")  # Couleur de remplissage
 turtle.begin_fill()      # Début de la forme à remplir
 ...                      # Tracé de la forme fermée
-turtle.end_fill()        # Fin de la forme : remplissage
+turtle.end_fill()        # Fin de la forme et remplissage
 ```
 
 Les noms de couleurs utilisables sont listés dans la <Link href="https://docs.python.org/fr/3/library/turtle.html#turtle.fillcolor">documentation du module turtle</Link>.
@@ -247,8 +278,8 @@ Les noms de couleurs utilisables sont listés dans la <Link href="https://docs.p
 
 2. Écrivez la fonction de tracé de l'habitation, qui appelle les précédentes selon ses paramètres
 3. Écrivez la fonction `dessiner_paysage()`, qui tire au sort les arguments de chaque habitation puis les dessine
-4. Ajoutez au paysage des éléments autres que les habitations : soleil, arbres, route, nuages…
-5. Exécutez **main.py** plusieurs fois : un paysage différent doit apparaître à chaque exécution
+4. Ajoutez au paysage des éléments autres que les habitations (soleil, arbres, route, nuages…)
+5. Exécutez **main.py** plusieurs fois et vérifiez qu'un paysage différent apparaît à chaque exécution
 
 </Steps>
 
@@ -263,23 +294,25 @@ Aucun tracé ne doit se faire directement dans **main.py**, ni en dehors d'une f
 
 - Mon code est réparti dans au moins deux modules, dont **main.py**
 - Mes fonctions de tracé sont testées dans le bloc `if __name__ == "__main__":` de leur module
-- Ma fonction de tracé de l'habitation possède des paramètres de tracé et des paramètres de couleur
+- Ma fonction de tracé de l'habitation possède au moins deux paramètres de tracé (hors `x` et `y`)
 - La fonction `dessiner_paysage()` tire au sort les arguments de chaque habitation
 - Chaque exécution de **main.py** produit un paysage différent
 
 </Checklist>
 
-## Auto-évaluation
+## Vérification
 
 Les quatre listes ci-dessous reprennent les critères de la grille d'évaluation.
-Cochez-les honnêtement : chaque case non cochée est un point à corriger avant de rendre.
+Cochez-les honnêtement. Chaque case non cochée est un point à corriger avant de rendre.
 
 <Checklist title="Respect des contraintes">
 
 - Une fonction unique génère le paysage
 - Cette fonction est appelée depuis le fichier **main.py**
 - Une fonction est dédiée au tracé de l'habitation
-- Cette fonction possède des paramètres de tracé (hors `x` et `y`) et des paramètres de couleur
+- Cette fonction possède au moins deux paramètres de tracé (hors `x` et `y`)
+- Le tirage au sort se fait uniquement dans la fonction qui génère le paysage
+- Appelée avec les mêmes arguments, la fonction de tracé de l'habitation dessine toujours la même habitation
 
 </Checklist>
 
@@ -287,9 +320,9 @@ Cochez-les honnêtement : chaque case non cochée est un point à corriger avant
 
 - Les variables, les fonctions et les modules sont correctement nommés
 - Les _docstrings_ décrivent chaque fonction et ses paramètres
-- Le code est bien organisé et factorisé : aucun code dupliqué
+- Le code est bien organisé et factorisé, sans code dupliqué
 - Le code est commenté lorsque c'est nécessaire
-- Tous les fichiers inutiles ont été supprimés, par exemple le module **aide.py** du TP et son `import`
+- Tous les fichiers inutiles ont été supprimés, par exemple le module **aide.py** du [TP](/nsi1re/fonctions/decomposition/) et son `import`
 
 </Checklist>
 
@@ -317,9 +350,9 @@ En binôme, un seul des deux membres dépose le fichier.
 
 <Steps>
 
-1. Dans CapyCode, ouvrez le menu **Fichier** puis cliquez sur **Exporter (ZIP)** : le fichier ZIP du projet est téléchargé
+1. Dans CapyCode, ouvrez le menu **Fichier** puis cliquez sur **Exporter (ZIP)** pour télécharger le fichier ZIP du projet
 
-2. Connectez-vous à l'**ENT** : <Link href="https://ent.iledefrance.fr">ent.iledefrance.fr</Link>
+2. Connectez-vous à l'**ENT** sur <Link href="https://ent.iledefrance.fr">ent.iledefrance.fr</Link>
 3. Accédez à l'application **Pronote**
 4. Depuis l'accueil, recherchez le devoir **Projet Paysage aléatoire**
 5. Cliquez sur le bouton **Déposer ma copie**
