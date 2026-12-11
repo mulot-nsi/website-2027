@@ -1,0 +1,100 @@
+---
+title: HtmlPreview
+description: Code HTML et son rendu côte à côte, en lecture seule.
+draft: true
+---
+
+import HtmlPreview from "@components/HtmlPreview.astro";
+import affiche from "@/assets/images/snt_web_figures_ombre_affiche.jpg";
+
+Affiche un code HTML et son rendu par le navigateur, côte à côte, sans possibilité de modification.
+Le rendu utilise les styles par défaut du navigateur, comme la prévisualisation de Capytale avec un fichier CSS vide.
+Sur un écran étroit, le rendu passe sous le code.
+
+L'onglet au-dessus du rendu affiche le contenu de la balise `<title>` du code, sinon « Prévisualisation ».
+Les liens du rendu s'ouvrent dans un nouvel onglet.
+
+Pour un code que l'élève modifie lui-même, utiliser plutôt le [`Playground`](/components/playground/).
+
+```mdx
+import HtmlPreview from "@components/HtmlPreview.astro";
+```
+
+## Props
+
+| Prop       | Valeur                                                                        | Par défaut   |
+| :--------- | :---------------------------------------------------------------------------- | :----------- |
+| `code`     | Code HTML, extrait ou page complète                                           | (requis)     |
+| `title`    | Titre du bloc de code                                                         | `index.html` |
+| `meta`     | Marquage Expressive Code du bloc de code (`ins="<h1>"`, `ins={2}`…)           | (aucun)      |
+| `files`    | Images importées, désignées dans le code par leur nom de fichier              | (aucune)     |
+| `hideCode` | N'affiche que le rendu, sur toute la largeur                                  | `false`      |
+| `caption`  | Légende centrée sous l'aperçu (crédit d'une image dont on n'est pas l'auteur) | (aucune)     |
+
+## Exemples
+
+### Balises ajoutées en vert
+
+```mdx
+<HtmlPreview
+  meta={`ins="<h1>" ins="</h1>"`}
+  code={`<!-- Structurer le titre principal avec une balise h1 -->
+<h1>Les Figures de l'ombre</h1>`}
+/>
+```
+
+<HtmlPreview
+  meta={`ins="<h1>" ins="</h1>"`}
+  code={`<!-- Structurer le titre principal avec une balise h1 -->
+<h1>Les Figures de l'ombre</h1>`}
+/>
+
+### Code sur plusieurs lignes
+
+Dans un attribut, MDX retire de chaque ligne l'indentation de l'attribut lui-même.
+Un code de plusieurs lignes s'écrit donc dans une constante exportée, placée juste avant l'aperçu, où MDX conserve les espaces.
+
+```mdx
+export const codeOnglet = `<head>
+  <meta charset="UTF-8">
+  <title>Les Figures de l'ombre</title>
+</head>
+<body>
+  <h1>Les Figures de l'ombre</h1>
+</body>`;
+
+<HtmlPreview meta={`ins={3}`} code={codeOnglet} />
+```
+
+export const codeOnglet = `<head>
+  <meta charset="UTF-8">
+  <title>Les Figures de l'ombre</title>
+</head>
+<body>
+  <h1>Les Figures de l'ombre</h1>
+</body>`;
+
+<HtmlPreview meta={`ins={3}`} code={codeOnglet} />
+
+### Image et rendu seul
+
+L'image est importée dans le MDX puis associée, dans `files`, au nom de fichier écrit dans le code.
+Dans le rendu, elle est réduite à 240 pixels de large au plus, pour tenir dans la colonne du rendu.
+
+```mdx
+import affiche from "@/assets/images/snt_web_figures_ombre_affiche.jpg";
+
+<HtmlPreview
+  hideCode
+  files={{ "affiche.jpg": affiche }}
+  caption="Affiche du film Les Figures de l'ombre © Twentieth Century Fox France"
+  code={`<p><img src="affiche.jpg" alt="Affiche du film Les Figures de l'ombre"></p>`}
+/>
+```
+
+<HtmlPreview
+  hideCode
+  files={{ "affiche.jpg": affiche }}
+  caption="Affiche du film Les Figures de l'ombre © Twentieth Century Fox France"
+  code={`<p><img src="affiche.jpg" alt="Affiche du film Les Figures de l'ombre"></p>`}
+/>
