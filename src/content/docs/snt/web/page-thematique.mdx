@@ -1,0 +1,457 @@
+---
+title: Page thématique
+description: Création d'une page web consacrée à un film avec Capytale.
+
+sidebar:
+  order: 3
+
+etapes: true
+---
+
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
+import { Image } from "astro:assets";
+import Callout from "@components/Callout.astro";
+import Checklist from "@components/Checklist.astro";
+import HtmlPreview from "@components/HtmlPreview.astro";
+import Link from "@components/Link.astro";
+import affiche from "@/assets/images/snt_web_figures_ombre_affiche.jpg";
+
+## Introduction
+
+<Callout type="caution" title="Vous avez déjà commencé ce TP ?">
+
+Continuez votre travail dans l'ancienne activité Capytale <Link href="https://capytale2.ac-paris.fr/web/c/845d-7983402">WEB - Page thématique</Link>, où il est conservé.
+Quelques textes de départ diffèrent de cet énoncé, mais les étapes restent les mêmes.
+
+Sinon, commencez avec cet énoncé et la nouvelle activité, que vous ouvrirez à l'étape suivante.
+
+</Callout>
+
+Vous allez créer une page web consacrée à votre film préféré ou à votre série préférée.
+Vous réutiliserez les balises découvertes dans le TP [Langage HTML](/snt/web/langage-html/) et vous en apprendrez deux nouvelles.
+
+<Callout type="tip" title="Pas d'idée de film ?">
+
+Décrivez le film _Les Figures de l'ombre_.
+Il raconte l'histoire vraie de trois mathématiciennes de la NASA qui ont participé à la conquête spatiale.
+L'une d'elles a appris à programmer le premier ordinateur IBM de l'agence.
+
+</Callout>
+
+Voici la page que vous obtiendrez à la fin de ce TP avec ce film.
+
+export const pageFinale = `<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Les Figures de l'ombre</title>
+  </head>
+  <body>
+    <h1>Les Figures de l'ombre</h1>
+
+    <p><img src="affiche.jpg" alt="Affiche du film Les Figures de l'ombre"></p>
+
+    <p><em>Cette page a été réalisée par Camille Martin</em></p>
+
+    <h2>Informations générales</h2>
+
+    <ul>
+      <li><strong>Année de sortie :</strong> 2017</li>
+      <li><strong>Réalisateur ou réalisatrice :</strong> Theodore Melfi</li>
+      <li><strong>Rôle principal :</strong> Taraji P. Henson</li>
+    </ul>
+
+    <h2>Résumé</h2>
+
+    <p>
+      En 1961, en pleine course à l'espace, la NASA prépare ses missions grâce à des
+      « calculatrices humaines ». Parmi elles travaillent trois mathématiciennes
+      afro-américaines, Katherine Johnson, Dorothy Vaughan et Mary Jackson.
+    </p>
+
+    <p>
+      Malgré la ségrégation, Katherine calcule la trajectoire de l'astronaute
+      John Glenn, Dorothy apprend à programmer le nouvel ordinateur IBM de l'agence
+      et Mary se bat pour devenir ingénieure.
+    </p>
+
+    <h2>Sources des informations et médias</h2>
+
+    <p>
+      Informations tirées de la
+      <a href="https://www.allocine.fr/film/fichefilm_gen_cfilm=219070.html">fiche du film sur AlloCiné</a>.
+    </p>
+
+  </body>
+</html>`;
+
+<HtmlPreview
+  hideCode
+  files={{ "affiche.jpg": affiche }}
+  caption="Affiche du film Les Figures de l'ombre © Twentieth Century Fox France"
+  code={pageFinale}
+/>
+
+<Checklist>
+
+- J'ai choisi le film ou la série que ma page va décrire
+
+</Checklist>
+
+## Ouverture de l'activité
+
+Vous écrivez le code de votre page dans Capytale et vous suivez les consignes sur ce site.
+Gardez les deux onglets ouverts pour passer de l'un à l'autre à chaque étape.
+
+<Steps>
+
+1. Connectez-vous à l'activité Capytale en cliquant sur la carte ci-dessous
+
+   <CardGrid>
+     <LinkCard
+       title="WEB - Page thématique"
+       description="La page à compléter avec les informations de votre film"
+       href="https://capytale2.ac-paris.fr/web/c/31a0-13555835"
+       target="_blank"
+       rel="nofollow noopener noreferrer"
+     />
+   </CardGrid>
+
+2. Choisissez de vous connecter à **Monlycée.net (Île-de-France)**
+3. Si demandé, saisissez votre identifiant et votre mot de passe de l'ENT
+4. Revenez sur cette page pour suivre les étapes
+
+</Steps>
+
+Le fichier `index.html` contient déjà les textes de la page, sans aucune balise.
+Des commentaires (`<!-- ... -->{:html}`) vous indiquent où intervenir. Ils ne s'affichent pas dans la prévisualisation.
+
+<Callout type="caution" title="Enregistrez régulièrement">
+
+Capytale ne conserve que ce que vous avez enregistré. Cliquez sur **Enregistrer** à la fin de chaque étape.
+
+</Callout>
+
+<Checklist>
+
+- J'ai ouvert l'activité Capytale dans un autre onglet
+
+</Checklist>
+
+## Titre principal
+
+Le titre principal de la page est le nom du film.
+Comme dans le TP [Langage HTML](/snt/web/langage-html/#structurer-du-texte), il se crée avec la paire de balises `<h1></h1>{:html}`.
+
+<Steps>
+
+1. Remplacez le texte `TITRE DU FILM` par le nom de votre film
+
+2. Encadrez ce nom par les balises `<h1>{:html}` et `</h1>{:html}`
+
+</Steps>
+
+export const codeTitre = `<!-- Structurer le titre principal avec une balise h1 -->
+<h1>Les Figures de l'ombre</h1>`;
+
+<HtmlPreview meta={`ins="<h1>" ins="</h1>"`} code={codeTitre} />
+
+<Callout type="caution" title="Le texte disparaît ou change de taille ?">
+
+Une balise est mal écrite.
+Vérifiez les chevrons `<` et `>` et la barre oblique `/` de la balise fermante.
+
+</Callout>
+
+<Checklist>
+
+- Le nom de mon film s'affiche en gros titre dans la prévisualisation
+
+</Checklist>
+
+## Titre de l'onglet
+
+Le titre de l'onglet du navigateur est différent du titre principal.
+Il se place dans la balise `<title>{:html}`, à l'intérieur de l'élément `<head>{:html}`.
+Ce titre ne s'affiche pas dans la page, mais il apparaît dans l'onglet, dans les favoris et dans les résultats des moteurs de recherche.
+
+<Steps>
+
+1. Repérez la balise `<title>{:html}` en haut du fichier `index.html`
+
+2. Remplacez le texte `TITRE DE L'ONGLET` par le nom de votre film
+
+</Steps>
+
+export const codeOnglet = `<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <!-- Remplacer le titre de l'onglet par le nom du film -->
+  <title>Les Figures de l'ombre</title>
+</head>
+<body>
+  <!-- Structurer le titre principal avec une balise h1 -->
+  <h1>Les Figures de l'ombre</h1>
+</body>`;
+
+<HtmlPreview meta={`ins={5}`} code={codeOnglet} />
+
+<Checklist>
+
+- Le nom de mon film s'affiche dans l'onglet de la prévisualisation
+
+</Checklist>
+
+## Auteur de la page
+
+Sous l'affiche, une phrase en italique indique qui a réalisé la page.
+
+<Steps>
+
+1. Remplacez `PRENOM NOM` par votre prénom et votre nom
+
+</Steps>
+
+export const codeAuteur = `<!-- Remplacer PRENOM NOM par votre prénom et votre nom -->
+<p><em>Cette page a été réalisée par Camille Martin</em></p>`;
+
+<HtmlPreview meta={`ins="Camille Martin"`} code={codeAuteur} />
+
+<Checklist>
+
+- Mon prénom et mon nom s'affichent en italique dans la prévisualisation
+
+</Checklist>
+
+## Sous-titres
+
+La page est découpée en trois parties.
+Chacune commence par un sous-titre, créé avec la paire de balises `<h2></h2>{:html}`.
+
+<Steps>
+
+1. Encadrez le texte `Informations générales` par les balises `<h2>{:html}` et `</h2>{:html}`
+
+2. Faites de même avec le texte `Résumé`
+3. Faites de même avec le texte `Sources des informations et médias`
+
+</Steps>
+
+export const codeSousTitres = `<!-- Structurer le sous-titre avec une balise h2 -->
+<h2>Informations générales</h2>
+
+<!-- Structurer le sous-titre avec une balise h2 -->
+
+<h2>Résumé</h2>
+
+<!-- Structurer le sous-titre avec une balise h2 -->
+
+<h2>Sources des informations et médias</h2>`;
+
+<HtmlPreview meta={`ins="<h2>" ins="</h2>"`} code={codeSousTitres} />
+
+<Checklist>
+
+- Les trois sous-titres s'affichent en plus petit que le titre principal
+
+</Checklist>
+
+## Informations générales
+
+La partie « Informations générales » est une liste.
+Chaque ligne commence par un descripteur (« Année de sortie », « Réalisateur ou réalisatrice », « Rôle principal »).
+La paire de balises `<strong></strong>{:html}` met ces descripteurs en valeur.
+
+<Steps>
+
+1. Encadrez le texte `Année de sortie :` par les balises `<strong>{:html}` et `</strong>{:html}`
+
+2. Faites de même avec `Réalisateur ou réalisatrice :` et `Rôle principal :`
+3. Remplacez `ANNÉE ?` par l'année de sortie du film
+4. Remplacez chaque `QUI ?` par un nom (pour le rôle principal, le nom de l'acteur ou de l'actrice)
+
+</Steps>
+
+Ne passez pas trop de temps à chercher ces informations. Une seule personne suffit pour chaque ligne.
+
+export const codeInformations = `<!-- Mettre en valeur chaque descripteur avec une balise strong -->
+<ul>
+  <li><strong>Année de sortie :</strong> 2017</li>
+  <li><strong>Réalisateur ou réalisatrice :</strong> Theodore Melfi</li>
+  <li><strong>Rôle principal :</strong> Taraji P. Henson</li>
+</ul>`;
+
+<HtmlPreview meta={`ins="<strong>" ins="</strong>"`} code={codeInformations} />
+
+<Checklist>
+
+- Les trois descripteurs s'affichent en gras
+- Les informations de mon film remplacent `ANNÉE ?` et `QUI ?`
+
+</Checklist>
+
+## Résumé
+
+Un long texte se découpe en paragraphes.
+Comme dans le TP [Langage HTML](/snt/web/langage-html/#structurer-du-texte), chaque paragraphe se crée avec la paire de balises `<p></p>{:html}`.
+
+<Steps>
+
+1. Cherchez un résumé de votre film sur le web
+
+2. Copiez le résumé et collez-le à la place du texte `COLLER LE RÉSUMÉ ICI`
+3. Découpez-le en paragraphes en encadrant chacun d'eux par les balises `<p>{:html}` et `</p>{:html}`
+
+</Steps>
+
+<Callout type="caution" title="Copier un texte, c'est du plagiat">
+
+Vous êtes autorisés à copier un résumé pour ce TP seulement.
+Recopier le texte d'un autre sans le citer reste interdit.
+
+</Callout>
+
+export const codeResume = `<!-- Structurer le résumé en paragraphes avec des balises p -->
+<p>
+  En 1961, en pleine course à l'espace, la NASA prépare ses missions grâce à des
+  « calculatrices humaines ». Parmi elles travaillent trois mathématiciennes
+  afro-américaines, Katherine Johnson, Dorothy Vaughan et Mary Jackson.
+</p>
+
+<p>
+  Malgré la ségrégation, Katherine calcule la trajectoire de l'astronaute John
+  Glenn, Dorothy apprend à programmer le nouvel ordinateur IBM de l'agence et
+  Mary se bat pour devenir ingénieure.
+</p>
+`;
+
+<HtmlPreview meta={`ins="<p>" ins="</p>"`} code={codeResume} />
+
+<Checklist>
+
+- Mon résumé s'affiche en plusieurs paragraphes séparés par un espace
+
+</Checklist>
+
+## Lien vers les sources
+
+Le lien hypertexte est l'une des inventions qui ont fait le succès du Web.
+Il permet d'aller d'un simple clic vers une autre page, située n'importe où sur le Web.
+
+<Callout type="key" title="La balise a">
+
+Un lien se crée avec la paire de balises `<a></a>{:html}`.
+
+- Le texte placé entre les deux balises est le texte cliquable.
+- L'attribut `href` contient l'adresse (URL) de la page à ouvrir.
+
+Ce code crée par exemple un lien vers le site du lycée :
+
+```html
+<a href="http://www.lyceebachelardchelles.fr">site du lycée</a>
+```
+
+</Callout>
+
+<Steps>
+
+1. Copiez l'adresse de la page où vous avez trouvé les informations sur votre film
+
+2. Remplacez le texte `AJOUTER LE LIEN ICI` par un paragraphe qui présente cette source
+3. Dans ce paragraphe, créez un lien vers cette adresse avec la balise `<a>{:html}`
+
+</Steps>
+
+export const codeLien = `<!-- Ajouter un lien vers chaque source avec une balise a -->
+<p>
+  Informations tirées de la
+  <a href="https://www.allocine.fr/film/fichefilm_gen_cfilm=219070.html">fiche du film sur AlloCiné</a>.
+</p>`;
+
+<HtmlPreview meta={`ins="<a href=" ins="</a>"`} code={codeLien} />
+
+<Checklist>
+
+- Le texte de mon lien s'affiche souligné dans la prévisualisation
+- Un clic sur ce lien ouvre la page de ma source
+
+</Checklist>
+
+## Affiche du film
+
+Une image s'affiche avec la balise `<img>{:html}`.
+Comme `<br>{:html}`, c'est une balise orpheline, sans balise fermante.
+
+<Callout type="key" title="La balise img">
+
+La balise `<img>{:html}` a besoin de deux attributs.
+
+- L'attribut `src` contient le nom du fichier de l'image.
+- L'attribut `alt` contient un texte qui décrit l'image. Le navigateur l'affiche si l'image ne peut pas être chargée, et les personnes malvoyantes l'entendent lu à voix haute.
+
+</Callout>
+
+<Steps>
+
+1. Cherchez une image de l'affiche de votre film au format `.jpg` ou `.png`
+
+2. Téléchargez l'image sur votre ordinateur
+3. Renommez le fichier en minuscules, sans accent ni espace (par exemple `affiche.jpg`)
+4. Dans le panneau **Fichiers** de Capytale, cliquez sur l'icône de téléversement (la flèche vers le haut) et choisissez l'image
+
+   <Image
+     src={import("@/assets/images/snt_web_capytale_fichiers_icones.png")}
+     alt="En-tête du panneau Fichiers de Capytale avec ses trois icônes (téléversement, nouveau fichier et nouveau dossier)"
+     class="mx-auto block"
+   />
+
+5. Dans la balise `<img>{:html}` déjà présente, écrivez le nom du fichier dans l'attribut `src`
+6. Écrivez une description de l'image dans l'attribut `alt`
+
+</Steps>
+
+export const codeAffiche = `<!-- Indiquer le nom du fichier de l'affiche dans l'attribut src -->
+<p><img src="affiche.jpg" alt="Affiche du film Les Figures de l'ombre"></p>`;
+
+<HtmlPreview
+  meta={`ins="affiche.jpg" ins="Affiche du film Les Figures de l'ombre"`}
+  files={{ "affiche.jpg": affiche }}
+  caption="Affiche du film Les Figures de l'ombre © Twentieth Century Fox France"
+  code={codeAffiche}
+/>
+
+<Callout type="tip" title="L'image ne s'affiche pas ?">
+
+Vérifiez que l'image apparaît bien dans le panneau **Fichiers**.
+Le nom écrit dans l'attribut `src` doit être exactement celui du fichier, extension comprise.
+
+</Callout>
+
+<Checklist>
+
+- L'affiche de mon film s'affiche sous le titre principal
+- L'attribut `alt` décrit l'image
+
+</Checklist>
+
+## Vérification finale
+
+Votre page est terminée. Comparez-la avec la page présentée dans l'[introduction](#introduction).
+
+<Steps>
+
+1. Vérifiez que chaque texte en majuscules du fichier de départ a été remplacé
+
+2. Testez le lien vers votre source depuis la prévisualisation
+3. Cliquez sur **Enregistrer**
+4. Appelez le professeur pour qu'il vérifie votre travail
+
+</Steps>
+
+<Checklist>
+
+- Ma page contient un titre, une affiche, mon nom, une liste, un résumé et un lien
+- J'ai appelé le professeur pour qu'il vérifie le travail
+
+</Checklist>
